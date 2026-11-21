@@ -1,12 +1,8 @@
 # GenAI, RAG, Agents & AI System Design — Interview Questions & Notes
 
-> Consolidated from `scratchpad/Interview-Prep/01_GenAI_RAG_Agents/` and technical Instagram carousels.
-> Full 2026 GitHub guide (`azam123/awesome-ai-engineer`, 3,269 lines): see [01-genai-github-2026-guide.md](./01-genai-github-2026-guide.md).
-
 ---
 
 ## 1. GenAI Engineer Interview Answers (1.5 YOE, Fintech) — Himanshu Tiwari (`@cactuss.ai`)
-Source: https://docs.google.com/document/d/1nV229AiEovADgL8k6n8D-BS55STa8Deo/mobilebasic (saved 25 Nov 2026)
 
 ### Round 1: Online Assessment (90 min) — 2 coding, 1 SQL, 15 MCQs (cutoff: both coding + ~70% MCQ)
 - **Top-k docs by cosine similarity (no vector lib):** score with cosine (guard zero vectors); min-heap of size k → `O(n·d)` scoring + `O(n log k)` selection. Scale: pre-normalize (cosine = dot product), matrix multiply + partial selection, ANN (HNSW/IVF) for large collections.
@@ -36,7 +32,6 @@ Source: https://docs.google.com/document/d/1nV229AiEovADgL8k6n8D-BS55STa8Deo/mob
 ---
 
 ## 2. RAG Follow-up Questions
-Source: https://docs.google.com/document/d/1X2U8Ai7nyVla2vO6L67V8CeCsGDJgBUVmiyFeUHgrdk/mobilebasic (saved 29 Oct 2026)
 
 1. **Chunking — "chunks too small, answers lose context":** split on structure (headings/paragraphs/sentences) with 10–20% overlap; attach section/doc metadata; parent-child (retrieve small, pass parent).
 2. **Retrieval — "top-5 all irrelevant":** check similarity scores; low = embedding fit / noisy chunks; high but wrong = query–chunk phrasing mismatch → query rewriting/expansion, HyDE; confirm metric matches the embedding model.
@@ -54,7 +49,6 @@ Source: https://docs.google.com/document/d/1X2U8Ai7nyVla2vO6L67V8CeCsGDJgBUVmiyF
 ---
 
 ## 3. RAG & Vector Databases with Postgres — Roadside Coder Notes
-Source: https://notes.roadsidecoder.com/notes/rag-vector-database (saved 24 Nov 2026)
 
 - **Project:** "chat with your docs" on Supabase (Postgres + pgvector, Edge Functions) + Google Gemini. Enable with `create extension if not exists vector`.
 - **What RAG is:** retrieve → augment → generate ("open-book exam"). Fine-tuning changes *how* a model writes; RAG changes *what it knows*.
@@ -75,7 +69,6 @@ Source: https://notes.roadsidecoder.com/notes/rag-vector-database (saved 24 Nov 
 ---
 
 ## 4. AI System Design — 46 Questions (Detailed)
-Source: https://docs.google.com/document/d/1crx7jy8VHVOt7Gwl7ZALPzW7_lFUBoU0/mobilebasic (saved 21 Oct 2026)
 Each answer follows: Targets → The flow → What matters most → When it breaks → Say this.
 
 - **Q1 Real-time voice agent:** <800 ms p95 mouth-to-ear, 10k concurrent calls (size by sessions not QPS). Echo cancel → WebRTC → VAD → streaming ASR → turn detector → LLM → sentence chunker → streaming TTS → jitter buffer. End-of-turn detection is the biggest latency cost (small turn model, not silence timers). Barge-in: stop audio, abort stream, trim history to what was heard. Cascaded for action agents, speech-to-speech for open chat. Fallbacks: filler phrases, warm transfer to human.
@@ -130,24 +123,17 @@ Each answer follows: Targets → The flow → What matters most → When it brea
 ## 5. LinkedIn & Notion Guides (GenAI / Agents / Projects)
 
 ### LinkedIn: "Cracked 8 of 12 AI/ML & GenAI interviews" (Vivek Krishnamoorthy)
-Source: https://lnkd.in/p/e8yysn9v (saved 10 Nov 2026)
 - **Not asked:** certifications; tool trivia (how to create a skill.md, commands vs skills).
 - **Asked:** (1) system design for real business problems; (2) agentic AI scenarios — multi-agent collaboration, workflow orchestration, human-in-the-loop, autonomous pipelines; (3) end-to-end agents in LangGraph — state management, agent coordination, memory, error recovery; (4) whiteboard design — architecture, security, scalability, feedback loops, observability, failure handling; (5) cloud architecture for AI — service choices, deploying agents, scaling GenAI workloads.
 - **Takeaway:** "System design is the new DSA for AI/GenAI interviews." Build a working solution to a real problem first, then improve architecture, security, monitoring, cloud readiness.
 
-### LinkedIn: AI Engineer Interview Guide (Mohammad Azam Shaikh)
-Source: https://lnkd.in/p/gyDEM9Gy (saved 24 Nov 2026)
-- Covers RAG, LLMs, embeddings, vector DBs, reranking, agentic AI, AI security, FastAPI, system design, ML concepts and coding → full guide saved in [01-genai-github-2026-guide.md](./01-genai-github-2026-guide.md).
-
 ### Claude Agent Teams (Notion guide)
-Source: https://www.notion.so/Claude-Agent-Teams-303e8d6bd13780a9be44e0e73a9fc138 (saved 28 Mar 2026)
 - **What:** Claude Code's multi-agent orchestration — several agents work in parallel, message each other directly and share a task list. Enable via settings env `"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"`.
 - **Single agent vs sub-agents vs agent teams:** sequential vs parallel vs parallel; no communication vs via files/orchestrator vs direct messaging; manual handoffs vs shared task list with automatic dependency blocking.
 - **Common roles:** Builder, Validator, Research, Coordinator, Documentation, Testing.
 - **Cost & pitfalls:** total ≈ agents × tokens × model price + ~10% orchestration overhead. Give disjoint file scopes; mark dependencies BLOCKED; builders self-validate.
 
 ### Step-by-Step AI Project Plan (shivaniaistack, Notion)
-Source: https://shivaniaistack.notion.site/Step-by-Step-Project-Plan-4091339614c880099948c6e63c15b0f6 (saved 31 Oct 2026)
 - **Project 1: Semantic cache for an FAQ bot** — `sentence-transformers` + FAISS/Chroma (prod: Redis + RedisVL SemanticCache), threshold sweep 0.75→0.95, negation guard, TTL.
 - **Project 2: LLM-as-judge evaluation** — agreement on X/30, swapping answer order changed Y verdicts, judging both orders raised agreement to Z/30.
 - **Project 3: Prompt-injection test for your own RAG bot** — 10 poisoned docs, spotlighting (`<document>` tags), input/output checks, least privilege.

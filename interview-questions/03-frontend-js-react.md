@@ -1,16 +1,8 @@
 # Frontend, JavaScript & React — Interview Questions & Notes
 
-> Consolidated from `scratchpad/Interview-Prep/03_Frontend_JavaScript_React/` and technical Instagram carousels.
-
 ---
 
 ## 1. JavaScript "Concepts and Questions" (Teams note, 16 Dec 2025)
-Resources:
-- LeetCode 30 Days of JS (VIMP): https://leetcode.com/studyplan/30-days-of-javascript/
-- Roadside Coder playlist (polyfills & questions): https://www.youtube.com/watch?v=oUWRxJ19gfE&list=PLKhlp2qtUcSaCVJEt4ogEFs6I41pNnMU5
-- Namaste JavaScript: https://www.youtube.com/watch?v=pN6jk0uUrD8&list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP
-- Documentation & fundamentals: https://javascript.info
-- React questions repo: https://github.com/sudheerj/reactjs-interview-questions
 
 ### Core JS Concepts
 - Scope in JS (Global, functional, block) & Scope chaining
@@ -59,7 +51,6 @@ Resources:
 ---
 
 ## 2. LinkedIn: Frontend Interview — Persistent Systems (25+ LPA, 4+ yrs, via referral — Utpal Mahata)
-Link: https://lnkd.in/p/gyMDBr9S (saved 25 Oct 2026) · Author's full frontend guide: https://lnkd.in/gP9BHyPn
 
 - **Round 1 Technical:** event loop and async execution in JS · custom React hook that debounces input · reusable dropdown with search + multi-select · optimizing React rendering for 10k+ row lists · controlled vs uncontrolled components.
 - **Round 2 Advanced/Design:** scalable React app for a 100+ page dashboard · code splitting & lazy loading · handling API rate limits gracefully on the frontend · hydration in Next.js and when it causes mismatches · building a component library for multiple teams · CSR vs SSR vs SSG · frontend architecture for 1M+ daily users.

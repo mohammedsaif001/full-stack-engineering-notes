@@ -1,11 +1,8 @@
 # System Design & Backend Engineering — Interview Questions & Notes
 
-> Consolidated from `scratchpad/Interview-Prep/02_System_Design_Backend/` and technical Instagram carousels.
-
 ---
 
 ## 1. Backend System Design Roadmap (PDF, `@decodingparinda`, 8 pages)
-Source: https://drive.google.com/file/d/1AIzIb1vVQDzguhWm5lWG1J45eq3bqKsl/view
 128 topics in 10 categories, 66 marked ★ MUST, 10 designs to practise, 6-week plan.
 "Done" = you can say what it is in one sentence, when you'd use it, and what it costs (trade-off).
 
@@ -52,5 +49,3 @@ Also: Flash Sale · Top-K/Trending · Search Autocomplete · Web Crawler · Dist
 | 6 | Revise ★ list + company-specific topics | Uber + one more as timed mocks | Two mocks finished in time |
 
 How to practise a design: 45-min timer, paper/Excalidraw: requirements → core entities → API → high-level design → deep dives. Compare with one written solution; study the deep dive you couldn't defend the next day.
-
-Free sources: Hello Interview "System Design in a Hurry"; Alex Xu Vol 1 & 2; YouTube: Sriniously (backend first principles), Gaurav Sen (system design), Piyush Garg (system design, Hindi), Arpit Bhayani (System Design Masterclass prerequisites), Abhishek Veeramalla (DevOps Zero to Hero).
