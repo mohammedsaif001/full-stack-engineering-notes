@@ -4732,9 +4732,6 @@ app.get('/greet', (req, res) => res.json({ message: res.__('welcome') }));
    - **Timeouts:** Set a maximum time to wait for a response to prevent requests from hanging forever. Configure separate timeouts for connect (`connectTimeout = 1s`), read (`readTimeout = 2s`), and write (`writeTimeout = 2s`), and return a fallback response on timeout.
    - **Bulkheads:** Isolate resources (separate thread pools or connection pools per service) so a failure in one service does not exhaust resources for others, improving fault isolation and stability.
 
-5. **Q5. (Note: Question 5 omitted in source numbering; see Q4 & Q6)**
-   *(Merged sequentially below so numbering remains continuous: Q5 is Idempotency Keys.)*
-
 5. **Q5. How do Idempotency Keys work?**
    - Ensures the same request can be processed multiple times without changing the result after the first successful execution (common in payment APIs, webhooks, retries).
    - **How it works:**
@@ -4759,6 +4756,1773 @@ app.get('/greet', (req, res) => res.json({ message: res.__('welcome') }));
    - **Failure Recovery:** Detect failures, retry, restore service, and recover state.
    - **Graceful Degradation:** System continues operating with limited functionality instead of failing completely.
    - **Techniques & Examples:** Health checks and auto-restart; fallback responses (serve cached data if DB is down); feature toggles (if recommendation service is down, show popular items instead); queuing requests for later processing; read replicas and failover; allowing COD if online payment service is slow.
+
+---
+
+## System Design Interview Questions & Trade-offs
+
+### System Design Fundamentals
+
+1. **Q1. What is system design?**
+   - System design is the process of designing a scalable, reliable, maintainable, and efficient software system to meet specific requirements.
+   - It involves making architectural decisions, choosing technologies, and defining components and data flow.
+   - **Goal:** Build a system that satisfies both functional and non-functional requirements.
+
+2. **Q2. What is the difference between High-Level Design (HLD) and Low-Level Design (LLD)?**
+
+   | Aspect | High-Level Design (HLD) | Low-Level Design (LLD) |
+   | --- | --- | --- |
+   | **Purpose** | Overall system architecture | Detailed component design |
+   | **Focus** | What the system does | How to implement |
+   | **Level** | Macro level | Micro level |
+   | **Includes** | Components, services, DB, communication, architecture | Classes, methods, schemas, APIs, algorithms |
+   | **Audience** | Stakeholders, architects | Developers |
+   | **Output** | Architecture diagrams | Detailed design docs |
+
+3. **Q3. What is the difference between Functional and Non-Functional Requirements?**
+
+   | Functional Requirements | Non-Functional Requirements |
+   | --- | --- |
+   | Define **what** the system should do | Define **how well** the system should work |
+   | Feature-specific | Quality attributes |
+   | Examples: user login, search, place order | Examples: scalability, performance, availability, security |
+   | Measured in terms of features | Measured using metrics (e.g., latency, uptime) |
+
+4. **Q4. What is the difference between Vertical and Horizontal Scaling?**
+
+   | Vertical Scaling (Scale Up) | Horizontal Scaling (Scale Out) |
+   | --- | --- |
+   | Increase resources of a single machine (CPU, RAM, storage) | Add more machines/instances |
+   | Limited by hardware | Highly scalable; handles large traffic |
+   | Easy to implement; single server | Requires load balancing |
+   | Example: upgrade server to higher CPU/RAM | Example: add more app servers behind a load balancer |
+
+5. **Q5. What is reliability in system design?**
+   - Reliability is the ability of a system to perform its intended function correctly and consistently over time.
+   - A reliable system has a low failure rate and recovers gracefully from failures.
+   - Related concepts: availability, fault tolerance, data consistency.
+
+6. **Q6. What is maintainability, and why is it important?**
+   - Maintainability is the ease with which a system can be modified, updated, and fixed over time.
+   - **Important because:** Requirements change over time; easier to add new features; reduces long-term costs; improves development speed and code quality.
+
+7. **Q7. What is scalability in system design?**
+   - Scalability is the ability of a system to handle increased load by efficiently adding resources without significant performance degradation.
+   - **Types:** 1) Vertical scaling, 2) Horizontal scaling.
+
+8. **Q8. What is availability in a distributed system?**
+   - Availability is the ability of the system to remain accessible and operational for users when needed, measured as uptime percentage:
+     - `Availability = Uptime / (Uptime + Downtime) * 100%`
+   - Example: `99.9%` availability = ~8.76 hours of downtime per year.
+
+9. **Q9. What is fault tolerance?**
+   - Fault tolerance is the ability of a system to continue operating properly even if some components fail.
+   - Achieved through redundancy, replication, failover mechanisms, and graceful degradation.
+   - **Goal:** Minimize service disruption during failures.
+
+10. **Q10. What is a Single Point of Failure (SPOF)?**
+    - A component whose failure can bring down the entire system (e.g., single database, single server, single load balancer).
+    - **How to avoid:** Use redundancy, replication, failover mechanisms, and distributed architecture.
+
+11. **Q11. What is a distributed system?**
+    - A distributed system is a collection of independent computers that work together to appear as a single system to users.
+    - Components communicate over a network and coordinate to achieve a common goal (e.g., microservices, distributed databases, cloud systems).
+
+12. **Q12. What is the difference between Monolithic and Distributed Architecture?**
+
+    | Aspect | Monolithic Architecture | Distributed Architecture |
+    | --- | --- | --- |
+    | **Structure** | Single codebase, single deployment | Multiple services, independent deployment |
+    | **Scalability** | Harder to scale | Easier to scale |
+    | **Fault Isolation** | Low (one failure affects all) | High (isolated services) |
+    | **Development** | Simpler initially | More complex |
+    | **Use Cases** | Small to medium applications | Large-scale applications |
+
+13. **Q13. What is a system design trade-off?**
+    - A trade-off is a balance between two or more conflicting factors due to constraints.
+    - **Examples:** Consistency vs Availability, Performance vs Cost, Simplicity vs Scalability, Strong Consistency vs High Throughput.
+    - **Goal:** Choose the best balance based on requirements.
+
+14. **Q14. How do you approach a system design interview?**
+    1. Understand requirements (Functional & Non-Functional).
+    2. Clarify assumptions and constraints.
+    3. Estimate scale (back-of-the-envelope).
+    4. Design high-level architecture (draw diagram).
+    5. Deep dive into components (DB, cache, scaling, etc.).
+    6. Consider failure cases and edge cases.
+    7. Summarize and conclude.
+
+15. **Q15. What factors determine the architecture of a software system?**
+    - Scale of application (users, data, traffic)
+    - Functional and non-functional requirements
+    - Latency and performance requirements
+    - Availability and reliability needs
+    - Budget / cost constraints
+    - Team size and expertise
+    - Technology ecosystem and integrations
+    - Regulatory and security requirements
+    - Expected growth and future needs
+
+---
+
+### Requirements, Estimation and Capacity Planning
+
+1. **Q1. How do you gather functional requirements for a system?**
+   - Understand the problem domain and business goals.
+   - Identify key users and their use cases.
+   - Conduct stakeholder interviews and discussions.
+   - List core features and user stories.
+   - Define inputs, outputs, data to be stored, and main workflows.
+   - Validate with real-world examples and edge cases.
+   - **Example (Ride-hailing app):** User signup, search ride, book ride, track ride, make payment, view history.
+
+2. **Q2. How do you identify non-functional requirements (NFRs)?**
+   - Discuss expected scale, performance, availability, and security needs with stakeholders.
+   - Consider business and user expectations, cost/regulatory/compliance constraints, and industry benchmarks.
+   - **Common NFRs:** Scalability, performance (latency), availability, reliability, security, maintainability, observability.
+   - **Example:** System should handle 1M users with `< 200ms` response time and `99.9%` availability.
+
+3. **Q3. What is back-of-the-envelope estimation?**
+   - A quick, rough estimation technique to get an order-of-magnitude number using assumptions and simple calculations.
+   - Focuses on clarity of assumptions, not exact numbers (e.g., estimating RPS for a social media app).
+
+4. **Q4. How do you estimate Daily Active Users (DAU)?**
+   - Use product requirements, market research, and benchmarks; consider Monthly Active Users (MAU) and active ratio:
+     - `DAU = MAU × (DAU / MAU ratio)`
+   - **Example:** If `MAU = 10M` and `20%` are daily active -> `DAU = 10M × 0.2 = 2M`.
+
+5. **Q5. How do you estimate Requests Per Second (RPS)?**
+   - Step 1: Estimate total requests per day (e.g., `100M` requests/day).
+   - Step 2: Divide by seconds in a day (`86,400`): `RPS = 100M / 86,400 ≈ 1,157 RPS`.
+   - Step 3: Consider read/write ratio and peak RPS.
+
+6. **Q6. How do you estimate bandwidth requirements?**
+   - `Bandwidth = Data transferred per second = Average response size × RPS` (consider both ingress uploads and egress downloads).
+   - **Example:** If avg response size = `100 KB` and `RPS = 3,500` -> `100 KB × 3,500 = 350,000 KB/s ≈ 341 MB/s ≈ 2.7 Gbps`.
+
+7. **Q7. How do you calculate storage requirements for a system?**
+   - `Storage = (Total data per user × Total users × Replication factor) + Overhead (indexes, metadata, backups)`.
+   - **Example (Social Media):** Avg `5 MB` per user × `100M` users × replication factor `3` = `1,500M MB = 1.5 PB`; with overhead ≈ `2 PB`.
+
+8. **Q8. What is peak traffic, and how do you estimate it?**
+   - Peak traffic is the highest expected load in a given period (e.g., during launches or flash sales).
+   - `Peak RPS = Average RPS × Peak factor` (common peak factors: `2x` to `10x`).
+   - **Example:** Average RPS = `1,000`, peak factor = `5` -> `Peak RPS = 5,000`.
+
+9. **Q9. What is read-to-write ratio?**
+   - The ratio of read operations to write operations in a system; helps choose database, caching strategy, and scaling.
+   - **Read-heavy systems:** Social media feeds, content platforms.
+   - **Write-heavy systems:** Chat apps, real-time gaming.
+   - **Example:** `9,000` reads and `1,000` writes per minute -> Read-to-Write ratio = `9:1`.
+
+10. **Q10. What is capacity planning?**
+    - The process of estimating and provisioning required resources (servers, storage, network) to meet current and future demand efficiently.
+    - **Process:** Estimate workload -> Project future growth -> Calculate resource needs -> Provision & monitor -> Adjust and scale.
+
+11. **Q11. How do you estimate the number of servers required?**
+    - Step 1: Calculate total RPS and resource usage per request (CPU, Memory), e.g., Total RPS = `5,000`.
+    - Step 2: Find capacity of one server (e.g., `500 RPS`).
+    - Step 3: `Servers needed = Required capacity / Capacity per server` -> `5,000 / 500 = 10` servers.
+    - Step 4: Add buffer for redundancy and peak load (e.g., `13` servers).
+
+12. **Q12. What is a Service-Level Agreement (SLA)?**
+    - A formal contract between service provider and customer defining the expected level of service, measurable metrics (uptime, response time), and penalties for breaches.
+    - **Example:** `99.9%` uptime (max ~43 minutes downtime per month).
+
+13. **Q13. What is a Service-Level Objective (SLO)?**
+    - A target value for a specific service metric used internally by engineering teams to define desired reliability or performance (e.g., `99.95%` successful requests, `200ms` p95 latency).
+
+14. **Q14. What is a Service-Level Indicator (SLI), and how do SLI, SLO, and SLA relate?**
+    - **SLI:** Actual measured value of a service metric tracking real-time performance (e.g., request success rate, latency, error rate, throughput), used to determine if an SLO is being met.
+    - **Relationship:** `SLA (contract with customer)` -> `SLO (internal target level)` -> `SLI (measured metric)`.
+
+15. **Q15. How do you prioritize features when designing a system?**
+    - Start with core features (MVP), prioritize by business value, user impact, non-functional requirements (scale, security, availability), technical feasibility, dependencies, cost/resources, and time to market.
+    - Use frameworks like **MoSCoW** (`Must Have`, `Should Have`, `Could Have`, `Won't Have` in current scope) and iterate based on feedback.
+
+---
+
+### Networking and Communication Protocols
+
+1. **Q1. What happens when you enter a URL in a browser?**
+   1. URL is parsed (protocol, domain, path, etc.).
+   2. DNS query resolves domain name to IP address.
+   3. TCP connection is established (3-way handshake).
+   4. If HTTPS, TLS handshake happens.
+   5. HTTP request is sent to the server.
+   6. Server processes the request and sends a response.
+   7. Browser receives response, parses HTML, and requests additional resources (CSS, JS, images).
+   8. Browser renders the page.
+
+2. **Q2. What is the difference between TCP and UDP?**
+
+   | Aspect | TCP | UDP |
+   | --- | --- | --- |
+   | **Connection** | Connection-oriented | Connectionless |
+   | **Reliability** | Reliable (ACK, retransmission) | Unreliable (no guarantee) |
+   | **Ordering** | Maintains order | No ordering guarantee |
+   | **Flow control** | Yes | No |
+   | **Header size** | 20 bytes (larger) | 8 bytes (smaller) |
+   | **Speed** | Slower | Faster |
+   | **Use cases** | HTTP, HTTPS, FTP, email, file transfer | Video streaming, gaming, VoIP, DNS, real-time apps |
+
+3. **Q3. What is the difference between HTTP and HTTPS?**
+
+   | Aspect | HTTP | HTTPS |
+   | --- | --- | --- |
+   | **Meaning** | HyperText Transfer Protocol | HTTP over SSL/TLS |
+   | **Port number** | 80 | 443 |
+   | **Security** | Not secure (data in plaintext; can be read/modified) | Encrypted using SSL/TLS |
+   | **Performance** | Faster (no encryption) | Slightly slower |
+   | **Use cases** | Internal/trusted networks | Most modern web applications |
+
+4. **Q4. What is DNS, and how does it work?**
+   - DNS (Domain Name System) converts human-readable domain names (e.g., `www.google.com`) to IP addresses using a hierarchical, distributed system.
+   - **Process:**
+     1. Browser checks local cache.
+     2. If not found, queries recursive DNS server.
+     3. Recursive server queries Root Server -> TLD Server -> Authoritative DNS Server.
+     4. Gets IP address and returns it to the client.
+     5. IP is cached for future requests (based on TTL).
+
+5. **Q5. What is the difference between HTTP/1.1, HTTP/2, and HTTP/3?**
+
+   | Aspect | HTTP/1.1 | HTTP/2 | HTTP/3 |
+   | --- | --- | --- | --- |
+   | **Format** | Text-based | Binary | Uses QUIC (over UDP) |
+   | **Connection** | One request at a time | Multiplexed streams | Multiplexed over UDP |
+   | **Head-of-line blocking** | Yes | Yes (at TCP level) | No (QUIC fixes it) |
+   | **Header Compression** | No | Yes (HPACK) | Yes (QPACK) |
+   | **Transport** | TCP | TCP | UDP (QUIC) |
+   | **Performance** | Slower | Faster | Fastest (less latency) |
+   | **Use cases** | Basic web browsing | Modern web apps | High-performance apps |
+
+6. **Q6. What is a REST API?**
+   - REST (Representational State Transfer) is an architectural style for building web services using standard HTTP methods and stateless communication with resources in JSON/XML.
+   - Principles: stateless, client-server, cacheable, uniform interface, layered system.
+
+7. **Q7. What is the difference between REST and SOAP?**
+
+   | Aspect | REST | SOAP |
+   | --- | --- | --- |
+   | **Type** | Architectural style | Protocol |
+   | **Data format** | JSON, XML, etc. | Only XML |
+   | **Performance** | Faster, lightweight | Slower, heavy |
+   | **Flexibility** | More flexible | Strict standards |
+   | **State** | Stateless | Can be stateful |
+   | **Security** | Uses HTTPS, JWT, etc. | Built-in WS-Security |
+   | **Use cases** | Web & mobile apps | Enterprise systems (banking, etc.) |
+
+8. **Q8. What is GraphQL, and when should it be used?**
+   - GraphQL is a query language for APIs developed by Facebook that allows clients to request only the specific data they need using a single endpoint and schema, reducing over-fetching and under-fetching.
+   - **Use when:** Multiple clients have different data needs, complex data relationships exist, or you want to reduce multiple API calls.
+   - **Example Query:**
+     ```graphql
+     query {
+       user(id: 1) {
+         name
+         posts {
+           title
+         }
+       }
+     }
+     ```
+
+9. **Q9. What are WebSockets?**
+   - WebSockets provide a full-duplex, persistent connection between client and server, allowing real-time bidirectional communication where both sides can send messages independently.
+   - **Use cases:** Chat apps, live notifications, online gaming, real-time updates.
+
+10. **Q10. What is the difference between Polling, Long Polling, and WebSockets?**
+
+    | Aspect | Polling | Long Polling | WebSockets |
+    | --- | --- | --- | --- |
+    | **Mechanism** | Client requests at regular intervals | Client keeps request open until data arrives | Persistent full-duplex connection |
+    | **Server load** | High (many empty requests) | Medium | Low |
+    | **Real-time** | Not real-time | Near real-time | Real-time |
+    | **Complexity** | Simple | Moderate | Higher |
+    | **Use cases** | Simple status checks | Notifications | Chat, gaming, live updates |
+
+11. **Q11. What is gRPC?**
+    - gRPC is a high-performance, open-source RPC framework developed by Google using HTTP/2 for transport and Protocol Buffers (protobuf) for serialization.
+    - Supports multiple languages, bi-directional streaming, and efficient communication; widely used for internal microservices communication.
+
+12. **Q12. What is the difference between Synchronous and Asynchronous Communication?**
+
+    | Aspect | Synchronous | Asynchronous |
+    | --- | --- | --- |
+    | **Blocking** | Client waits for response (blocking) | Client does not wait (non-blocking) |
+    | **Coupling** | Tight coupling | Loose coupling |
+    | **Example** | HTTP request-response, RPC | Message queues (Kafka, RabbitMQ) |
+    | **Use cases** | Simple immediate requests | High throughput, background processing |
+
+13. **Q13. What is a CDN, and how does it work?**
+    - A CDN (Content Delivery Network) caches content at geographically distributed edge servers closer to users to reduce latency and improve availability.
+    - **Flow:** User requests resource -> CDN serves from nearest edge server if cached; if not cached, fetches from origin server and caches it.
+
+14. **Q14. What is a Reverse Proxy?**
+    - A server that sits in front of one or more backend servers, receives client requests, and forwards them to backend servers (handling load balancing, caching, SSL termination, security, etc.).
+
+15. **Q15. What is the difference between a Forward Proxy and a Reverse Proxy?**
+    - **Forward Proxy:** Sits in front of clients, hides client IP/identity, enforces client-side policies/filtering, and forwards client requests to the internet.
+    - **Reverse Proxy:** Sits in front of backend servers, hides internal server infrastructure, and handles load balancing, SSL termination, caching, and security.
+
+---
+
+### Load Balancing and Traffic Management
+
+1. **Q1. What is load balancing?**
+   - Load balancing distributes incoming network traffic across multiple servers to ensure efficient resource utilization, high availability, and better performance, avoiding overloading any single server.
+
+2. **Q2. Why is a load balancer required in distributed systems?**
+   - Distributes traffic evenly among multiple servers.
+   - Prevents a single server from being overwhelmed.
+   - Improves availability and fault tolerance (routes only to healthy servers).
+   - Enables horizontal scaling and zero-downtime deployments.
+   - Handles traffic spikes efficiently.
+   - Provides health checks, SSL termination, rate limiting, and session persistence.
+
+3. **Q3. What is the difference between Layer 4 and Layer 7 load balancing?**
+
+   | Aspect | Layer 4 Load Balancer | Layer 7 Load Balancer |
+   | --- | --- | --- |
+   | **OSI Layer** | Transport layer (TCP/UDP) | Application layer (HTTP/HTTPS) |
+   | **Routing based on** | IP address, port number | URL, headers, cookies, content |
+   | **Protocols** | TCP, UDP | HTTP, HTTPS (application-level) |
+   | **Content inspection** | No (only packet info) | Yes (full request/response) |
+   | **Performance** | Faster, lower latency | Slightly slower (more processing) |
+   | **Use cases** | General traffic, non-HTTP apps (DB, game servers) | Web apps, microservices, API routing, content-based routing |
+   | **Examples** | AWS NLB, HAProxy (L4) | AWS ALB, Nginx, Envoy, HAProxy (L7) |
+
+4. **Q4. What is round-robin load balancing?**
+   - Requests are distributed to servers in a fixed cyclic order.
+   - Simple and easy to implement; works well when all servers have similar capacity.
+   - Does not consider server load or health unless combined with health checks.
+
+5. **Q5. What is least-connections load balancing?**
+   - Each new request is sent to the server with the fewest active connections.
+   - Considers real-time server load; suitable for applications with varying processing times or long-lived connections (e.g., WebSocket, database connections).
+
+6. **Q6. What is session persistence or sticky sessions?**
+   - Ensures that a user's requests are always routed to the same server for a given session (useful when the server stores session data in memory).
+   - Implemented via IP hashing, cookies, or session ID in requests.
+   - **Drawback:** Can lead to uneven load distribution if not handled properly.
+
+7. **Q7. What is active-passive load balancing?**
+   - One active server handles all traffic while a passive/standby server remains idle and takes over on failover.
+   - **Drawback:** Standby server is underutilized (wasted resources).
+
+8. **Q8. What is active-active load balancing?**
+   - Multiple servers are active simultaneously and share the load, providing higher availability and better resource utilization (if one fails, others continue handling traffic). Common in large-scale distributed systems.
+
+9. **Q9. What is the difference between a Load Balancer and an API Gateway?**
+
+   | Aspect | Load Balancer | API Gateway |
+   | --- | --- | --- |
+   | **Primary role** | Distribute network traffic | Manage and route API requests |
+   | **Layer** | Layer 4 / Layer 7 | Application layer (Layer 7) |
+   | **Main function** | Route requests to healthy servers | Routing, authorization, rate limiting, request/response transformation |
+   | **Works with** | All TCP/UDP/HTTP traffic | Mainly HTTP/HTTPS APIs |
+   | **Features** | Health checks, traffic distribution, SSL termination | Authentication, rate limiting, caching, protocol translation |
+   | **Examples** | Nginx, HAProxy, AWS ALB/NLB | Kong, Apigee, AWS API Gateway |
+
+10. **Q10. What is consistent hashing in load balancing?**
+    - A hashing technique that distributes traffic or data across multiple servers while minimizing redistribution when servers are added or removed.
+    - Servers and keys (e.g., `userId`/IP) are mapped onto a hash ring, and requests route to the nearest server clockwise. Commonly used in distributed caches and load balancing.
+
+11. **Q11. What is health checking in a load balancer?**
+    - Load balancer periodically checks backend server health (via HTTP/HTTPS `GET /health`, TCP port check, or custom application checks).
+    - Unhealthy servers are automatically removed from the pool for high availability and automatic recovery.
+
+12. **Q12. What is rate limiting?**
+    - Restricts the number of requests a client can make in a given time window (e.g., 100 requests per minute per user), usually rejecting excess requests to prevent abuse, ensure fair usage, and protect backend systems.
+
+13. **Q13. What is throttling, and how does it differ from rate limiting?**
+    - Throttling reduces/slows down the rate of requests when the system is under high load rather than completely blocking everything.
+    - **Rate Limiting:** Prevent abuse; rejects excess requests based on a fixed limit.
+    - **Throttling:** Handle system overload; slows down excess requests when the system is under stress.
+
+14. **Q14. What are token-bucket and leaky-bucket algorithms?**
+    - **Token Bucket:** Tokens are added to a bucket (capacity N) at a fixed rate; each request consumes a token; if no tokens remain, the request is rejected/queued. Allows controlled bursts of traffic.
+    - **Leaky Bucket:** Requests enter a queue/bucket and are processed at a constant fixed rate; if the bucket is full, new requests are dropped. Smooths traffic and prevents bursts.
+
+15. **Q15. How do you prevent a traffic spike from overwhelming your backend?**
+    - Use a load balancer and auto-scaling to add instances dynamically.
+    - Use a CDN for static content.
+    - Apply rate limiting and throttling.
+    - Use caching (e.g., Redis, CDN) to reduce backend/DB load.
+    - Use queue-based architecture (e.g., Kafka, SQS) to process spikes asynchronously.
+    - Implement circuit breakers and backpressure.
+    - Serve degraded responses if needed (graceful degradation).
+    - Monitor traffic and set up alerts for unusual spikes.
+
+---
+
+### Database Fundamentals
+
+1. **Q1. What is the difference between SQL and NoSQL databases?**
+
+   | Aspect | SQL (Relational) | NoSQL (Non-Relational) |
+   | --- | --- | --- |
+   | **Data model** | Structured tables (rows, columns) | Document, key-value, wide-column, graph |
+   | **Schema** | Fixed schema | Flexible schema |
+   | **Query language** | SQL | Varies (MongoDB query, Cassandra CQL, etc.) |
+   | **Consistency** | Strong ACID compliance | Often eventual consistency (BASE) |
+   | **Scalability** | Vertical (can scale horizontally with sharding) | Designed for horizontal scaling |
+   | **Use cases** | Transactional systems (Banking, ERP, e-commerce) | Large scale, unstructured data (Social media, logs, IoT) |
+   | **Examples** | MySQL, PostgreSQL, Oracle, SQL Server | MongoDB, Cassandra, Redis, DynamoDB, HBase, Neo4j |
+
+2. **Q2. When would you choose a relational database?**
+   - When data is structured and has clear relationships.
+   - When strong consistency and ACID transactions are required.
+   - When complex queries with joins are needed.
+   - When data integrity is critical (e.g., banking, inventory management, ERP, e-commerce) and schema changes are less frequent.
+
+3. **Q3. When would you choose a NoSQL database?**
+   - When dealing with large scale and high write/read throughput.
+   - When data is unstructured or semi-structured (JSON, logs, user data).
+   - When horizontal scalability and flexible/evolving schemas are needed.
+   - When eventual consistency is acceptable (e.g., social media, real-time analytics, content stores, IoT, caching).
+
+4. **Q4. What is database normalization?**
+   - Organizing data to reduce redundancy and improve data integrity by splitting large tables into smaller related tables and defining relationships.
+   - Avoids update, insert, and delete anomalies. Normal forms: `1NF`, `2NF`, `3NF`, `BCNF`.
+
+5. **Q5. What is database denormalization?**
+   - Intentionally adding redundancy to improve read performance by reducing joins and complex queries (e.g., storing `user_name` inside `Orders`).
+   - Used in read-heavy systems (analytics, reporting). Trade-off: higher storage cost and possible data inconsistency.
+
+6. **Q6. What are primary keys and foreign keys?**
+   - **Primary Key:** Uniquely identifies each record in a table, cannot be `NULL`, ensures entity integrity.
+   - **Foreign Key:** A field in one table referencing the primary key of another table, ensuring referential integrity.
+
+7. **Q7. What is an index in a database?**
+   - A data structure that speeds up data retrieval operations (search, filtering, sorting) like an index in a book.
+   - Improves read performance but increases storage and slows down write operations (`INSERT`/`UPDATE`/`DELETE`).
+   - **Types:** B-tree, Hash, Bitmap, Full-text, etc.
+
+8. **Q8. What is the difference between clustered and non-clustered indexes?**
+
+   | Aspect | Clustered Index | Non-Clustered Index |
+   | --- | --- | --- |
+   | **Data Storage** | Data stored in index (physical order of rows) | Separate structure with pointers to data |
+   | **Count per table** | Only one | Multiple allowed |
+   | **Performance** | Faster for range queries | Slower (needs extra lookup) |
+   | **Size** | Smaller (no extra pointers) | Larger (stores pointers) |
+   | **Use case** | Usually primary key | Used for additional search columns |
+
+9. **Q9. How does a B-tree index work?**
+   - A balanced tree data structure used in most relational databases that stores keys in sorted order and keeps all leaf nodes at the same level.
+   - Each node can hold multiple keys and children, providing `O(log n)` search, insert, and delete.
+
+10. **Q10. What is a composite index?**
+    - An index on multiple columns in a table (e.g., `CREATE INDEX idx ON orders(user_id, order_date);`) that improves queries filtering/sorting on those columns together.
+    - Column order matters (**leftmost prefix rule**).
+
+11. **Q11. What is database partitioning?**
+    - Dividing a large table into smaller partitions based on a key (Range, List, or Hash partitioning) stored separately within the **same database server** (e.g., partition `orders` table by year/date).
+    - Improves query performance, management, and maintenance.
+
+12. **Q12. What is database sharding?**
+    - Splitting data across **multiple database servers (nodes)** where each shard holds a subset of data based on a sharding key (e.g., `user_id` 1–1000 on Shard 1, 1001–2000 on Shard 2).
+    - Used for horizontal scaling to handle very large datasets and high traffic.
+
+13. **Q13. What is the difference between partitioning and sharding?**
+
+    | Aspect | Partitioning | Sharding |
+    | --- | --- | --- |
+    | **Scope** | Within a single database server | Across multiple servers |
+    | **Data location** | Partitions on same server | Shards on different servers |
+    | **Complexity** | Lower | Higher (needs routing/rebalancing) |
+    | **Use case** | Large table, query performance | Scale horizontally for very large datasets & traffic |
+    | **Example** | Partition `orders` table by date | Shard `users` by `user_id` |
+
+14. **Q14. What is database replication?**
+    - Maintaining copies of the same data across multiple servers for high availability, fault tolerance, and read scaling (`Primary` handles writes -> `Replicas` handle reads).
+    - **Types:** Synchronous replication (strong consistency) and Asynchronous replication (better performance).
+
+15. **Q15. How do you choose a database for a new application?**
+    1. Understand data requirements (structured vs unstructured).
+    2. Evaluate query patterns and relationships (joins, complex queries).
+    3. Assess consistency and availability needs (ACID vs eventual).
+    4. Consider expected scale and read/write throughput.
+    5. Consider ecosystem and team expertise.
+    6. Evaluate cost and operational complexity.
+    7. Prototype and benchmark if needed (SQL for transactional/structured data; NoSQL for large scale/flexible schema; NewSQL for SQL with horizontal scaling).
+
+---
+
+### Database Scaling and Transactions
+
+1. **Q1. What is read replication?**
+   - Maintaining multiple copies (read replicas) of a primary database (leader) to handle read traffic while all writes go to the primary and replicate to replicas.
+   - Scales read-heavy workloads and improves availability.
+
+2. **Q2. What is the difference between synchronous and asynchronous replication?**
+
+   | Aspect | Synchronous Replication | Asynchronous Replication |
+   | --- | --- | --- |
+   | **Write commit** | Waits for replicas to acknowledge | Does not wait for replicas |
+   | **Consistency** | Strong consistency | Eventual consistency |
+   | **Latency** | Higher (more round trips) | Lower |
+   | **Availability** | Lower (if replica is slow/down) | Higher |
+   | **Use cases** | Financial systems, critical data | Read scaling, high-performance systems |
+   | **Examples** | PostgreSQL synchronous replication | MySQL async replication |
+
+3. **Q3. What is replication lag?**
+   - The delay between a write on the primary database and when the change appears on a replica (measured in time or pending transactions).
+   - Caused by network latency, high write load, large transactions, or a slow replica; can lead to stale reads on replicas.
+
+4. **Q4. What is database failover?**
+   - Automatically (or manually) switching to a standby database when the primary database fails, ensuring high availability and minimal downtime.
+
+5. **Q5. What is a database transaction?**
+   - A sequence of one or more database operations executed as a single logical unit of work: either all operations succeed (`COMMIT`) or all fail (`ROLLBACK`), ensuring data consistency (e.g., transferring money from Account A to Account B).
+
+6. **Q6. What are ACID properties?**
+
+   | Property | Description |
+   | --- | --- |
+   | **Atomicity** | All operations in a transaction succeed or all fail |
+   | **Consistency** | Database remains in a valid state after transaction |
+   | **Isolation** | Transactions do not interfere with each other |
+   | **Durability** | Once committed, changes persist even after failures |
+
+7. **Q7. What is connection pooling?**
+   - Maintains a pool of pre-established database connections that can be reused by multiple clients, reducing the overhead of creating/closing connections and improving performance under high traffic.
+
+8. **Q8. What is the difference between optimistic and pessimistic locking?**
+
+   | Aspect | Optimistic Locking | Pessimistic Locking |
+   | --- | --- | --- |
+   | **Approach** | Assumes low conflict | Assumes high conflict |
+   | **How it works** | Checks for conflict at commit time (`version`/`timestamp`) | Locks the data before update |
+   | **Performance** | Better in low contention | Better in high contention |
+   | **Blocking** | No blocking | Blocks other transactions |
+   | **Use cases** | Read-heavy systems | Write-heavy systems |
+   | **Example** | Version column check on `UPDATE` | `SELECT ... FOR UPDATE` |
+
+9. **Q9. What is transaction isolation?**
+   - Defines how transaction operations are visible to other concurrent transactions, controlled using isolation levels (`Read Uncommitted`, `Read Committed`, `Repeatable Read`, `Serializable`).
+   - Higher isolation gives more consistency at the cost of lower performance.
+
+10. **Q10. What are dirty reads, non-repeatable reads, and phantom reads?**
+    - **Dirty Read:** Reading uncommitted data from another transaction (occurs in Read Uncommitted).
+    - **Non-Repeatable Read:** Same query returns a different result for a row within a transaction because another transaction committed an update (occurs in Read Uncommitted, Read Committed).
+    - **Phantom Read:** New rows appear in a result set when the same query is run again (occurs in Read Uncommitted, Read Committed, Repeatable Read).
+
+11. **Q11. What is a deadlock in a database?**
+    - Occurs when two or more transactions wait for each other to release locks (e.g., T1 locks Row A and waits for Row B; T2 locks Row B and waits for Row A), preventing either from proceeding.
+    - **Handling:** Deadlock detection (wait-for graph), timeout and rollback one transaction, consistent locking order.
+
+12. **Q12. What is eventual consistency?**
+    - Updates propagate to all replicas over time, and the system eventually reaches a consistent state.
+    - Offers high availability and low latency; common in distributed systems and NoSQL databases (DynamoDB, Cassandra).
+
+13. **Q13. What is strong consistency?**
+    - Once a write is committed, all subsequent reads from any node will see the latest data (no stale reads).
+    - Comes at the cost of higher latency and lower availability (e.g., traditional relational databases, Google Spanner).
+
+14. **Q14. What is the difference between offset and cursor-based pagination?**
+
+    | Aspect | Offset Pagination | Cursor Pagination |
+    | --- | --- | --- |
+    | **Mechanism** | Uses `OFFSET` and `LIMIT` | Uses a cursor (last seen value, e.g., `WHERE id > ?`) |
+    | **Performance** | Slower for large offsets | Faster for large datasets |
+    | **Consistency** | Can miss or duplicate data if rows change | More consistent |
+    | **Use case** | Small datasets, simple page-number UIs | Large datasets, real-time feeds |
+    | **Example** | `SELECT * FROM users LIMIT 20 OFFSET 40` | `SELECT * FROM users WHERE id > 40 LIMIT 20` |
+
+15. **Q15. How would you scale a database handling millions of requests?**
+    - Use read replicas to handle read traffic.
+    - Implement sharding/partitioning (with a sharded DB for writes/scale).
+    - Use proper indexing and query optimization; optimize schema and avoid expensive joins.
+    - Use connection pooling.
+    - Cache frequently accessed data (e.g., Redis) and archive/purge old data if possible.
+    - Use asynchronous processing for non-critical writes.
+    - Monitor and auto-scale metrics (CPU, I/O, QPS), or use distributed databases (e.g., CockroachDB, DynamoDB) if needed.
+
+---
+
+### Caching and Content Delivery
+
+1. **Q1. What is caching in system design?**
+   - Storing frequently accessed data in a faster storage layer closer to the user/application to reduce latency and avoid repeated computation or DB queries.
+   - Can be applied at client, CDN, server, and database levels (e.g., storing user profile in Redis).
+
+2. **Q2. Why is caching used in large-scale applications?**
+   - Reduces response time and latency.
+   - Decreases load on backend services and databases.
+   - Improves throughput and scalability.
+   - Handles high traffic and burst loads.
+   - Reduces infrastructure cost.
+   - Enhances user experience and helps fault tolerance (can serve stale data).
+
+3. **Q3. What is the difference between client-side and server-side caching?**
+
+   | Aspect | Client-side Caching | Server-side Caching |
+   | --- | --- | --- |
+   | **Location** | User's device (browser/app) | Server (app/cache server) |
+   | **Data cached** | Static files, API responses | Application data, query results, sessions |
+   | **Control** | Managed by browser or app | Managed by application |
+   | **Examples** | Browser cache, local storage | Redis, Memcached, in-memory cache |
+   | **Use cases** | Static assets, UI data | Dynamic data, database queries, sessions |
+
+4. **Q4. What is an in-memory cache?**
+   - A cache storing data in RAM for extremely fast access (microsecond latency) for frequently accessed query results, sessions, counters, etc.
+   - Volatile (data lost on restart unless persistence is enabled). Examples: Redis, Memcached, Hazelcast, Caffeine.
+
+5. **Q5. What is Redis, and when would you use it?**
+   - An open-source, in-memory data store supporting rich data structures (strings, hashes, lists, sets, sorted sets, bitmaps, streams), TTL, persistence, and replication.
+   - **Use cases:** Caching, session store, leaderboards, real-time analytics, rate limiting, pub/sub, distributed locks, user presence, queues (via streams/lists).
+
+6. **Q6. What is Memcached?**
+   - A high-performance, distributed, multi-threaded, lightweight in-memory key-value store designed solely for simple caching (no complex data structures or persistence).
+   - **Use cases:** Simple caching of DB queries, session storage, static/dynamic content.
+
+7. **Q7. What is the difference between Redis and Memcached?**
+
+   | Aspect | Redis | Memcached |
+   | --- | --- | --- |
+   | **Data structures** | Strings, hashes, lists, sets, sorted sets, etc. | Only key-value |
+   | **Persistence** | Yes (RDB / AOF) | No (in-memory only) |
+   | **Features** | TTL, replication, pub/sub, transactions, Lua scripting | Basic caching |
+   | **Performance** | Very fast (slightly more overhead for features) | Very fast (simple, multi-threaded) |
+   | **Use cases** | Caching, real-time features, queues, counters | Simple caching, session store |
+
+8. **Q8. What are cache hit ratio and cache miss ratio?**
+   - **Cache Hit Ratio:** Percentage of requests served from cache: `(Cache Hits / Total Requests) × 100`.
+   - **Cache Miss Ratio:** Percentage of requests not found in cache: `(Cache Misses / Total Requests) × 100`.
+   - Higher hit ratio = better performance.
+
+9. **Q9. What is cache-aside caching?**
+   - Also called lazy caching: application checks cache first; if not found (miss), fetches from DB, stores in cache, and returns to client. Most commonly used pattern.
+
+10. **Q10. What is read-through caching?**
+    - Cache handles data loading automatically: application always reads from cache, and the cache internally fetches from the database on a miss, simplifying application code.
+
+11. **Q11. What is write-through caching?**
+    - Data is written to cache and database simultaneously; ensures cache is always consistent with DB at the cost of higher write latency.
+
+12. **Q12. What is write-back caching?**
+    - Data is written to cache first (updated immediately) and later asynchronously written to the database.
+    - Gives lower write latency, but carries risk of data loss if the cache fails before writing to DB.
+
+13. **Q13. What is cache invalidation?**
+    - Process of removing or updating stale data from cache when underlying data changes:
+      - Time-based expiration (TTL)
+      - Explicit invalidation (on write/update)
+      - Event-based invalidation (using pub/sub)
+      - Versioning (store version in key)
+
+14. **Q14. What are cache stampedes and cache penetration?**
+    - **Cache Stampede (Thundering Herd):** Occurs when a large number of requests miss the cache at the same time (e.g., hot key expires) and all hit the database simultaneously.
+      - **Mitigation:** TTL with random jitter, distributed locks, stale-while-revalidate, pre-warming cache.
+    - **Cache Penetration:** Occurs when requests for non-existent keys repeatedly bypass cache and hit the DB (can be exploited by attackers querying random keys).
+      - **Mitigation:** Bloom filters, caching null/empty values, input validation, rate limiting.
+
+15. **Q15. How would you design a caching strategy for a high-traffic application?**
+    1. Identify cacheable data (read-heavy, frequently accessed, less volatile).
+    2. Choose the right cache layer (in-memory, CDN, client).
+    3. Decide caching pattern (cache-aside / read-through).
+    4. Set TTL and eviction policy (LRU, LFU).
+    5. Handle cache invalidation (on updates, events).
+    6. Prevent stampede & penetration (TTL jitter, distributed locks, Bloom filter).
+    7. Use multi-level caching (`Client -> CDN -> App -> Cache -> DB`).
+    8. Monitor metrics (hit ratio, latency, memory usage).
+    9. Plan for high availability (replication, clustering).
+    10. Test with realistic traffic and optimize.
+
+---
+
+### Distributed Systems and the CAP Theorem
+
+1. **Q1. What is a distributed system?**
+   - A collection of independent computers (nodes) that communicate via message passing over a network (no shared memory) and work together to appear as a single system.
+   - Designed for scalability, fault tolerance, and high availability (e.g., Google Search, Amazon, Kubernetes, distributed databases).
+
+2. **Q2. What is the CAP theorem?**
+   - States that in a distributed system, it is impossible to simultaneously guarantee all three properties during a network partition: **Consistency (C)**, **Availability (A)**, and **Partition Tolerance (P)** — you can choose at most two.
+
+3. **Q3. What do consistency, availability, and partition tolerance mean in CAP?**
+   - **Consistency (C):** All nodes see the same data at the same time; a read always returns the latest write (strong consistency).
+   - **Availability (A):** Every request receives a response (success or failure); no request is left hanging.
+   - **Partition Tolerance (P):** The system continues to operate even if there is a network partition (messages between nodes are lost or delayed).
+
+4. **Q4. Why can't a distributed system guarantee all three CAP properties during a network partition?**
+   - During a network partition, some nodes cannot communicate with others.
+   - To remain **Available** (respond to requests), a node may return stale data -> violates **Consistency**.
+   - To maintain **Consistency**, a node may reject requests -> violates **Availability**.
+   - Since Partition Tolerance is mandatory in real-world distributed systems, we choose between Consistency and Availability during a partition.
+
+5. **Q5. What is the PACELC theorem?**
+   - Extends CAP by considering both partition and normal scenarios:
+     - If there is a **P**artition -> choose **A**vailability or **C**onsistency.
+     - **E**lse (no partition) -> choose **L**atency or **C**onsistency.
+   - Most real systems prefer low latency during normal operation.
+
+6. **Q6. What is consensus in distributed systems?**
+   - Ensuring all nodes in a distributed system agree on a single value (e.g., leader identity or committed state) for leader election, state replication, and configuration changes.
+   - **Properties:** Safety (all non-faulty nodes agree on the same value), Liveness (system eventually reaches a decision), Fault tolerance (works even if some nodes fail).
+   - **Algorithms:** Raft, Paxos, ZAB (ZooKeeper).
+
+7. **Q7. What is the Raft consensus algorithm?**
+   - A consensus algorithm designed to be simpler and easier to understand than Paxos; elects a leader and replicates a log of commands across follower nodes using term-based elections.
+   - **Roles:** Leader (handles client requests, replicates log), Follower (responds to leader), Candidate (starts election if leader fails). Ensures strong consistency and fault tolerance.
+
+8. **Q8. What is the Paxos algorithm?**
+   - A consensus algorithm widely used in distributed systems with three roles: **Proposer** (suggests a value), **Acceptor** (accepts a value), **Learner** (learns chosen value).
+   - Uses `Prepare` and `Accept` phases; tolerates node failures as long as a majority of nodes are available.
+
+9. **Q9. What is leader election?**
+   - Selecting one node as the leader among multiple nodes to coordinate tasks (handling writes, managing state).
+   - **Requirements:** At most one leader at a time, fault tolerant, eventually elect a new leader on failure.
+   - **Algorithms/Tools:** Raft, Paxos, Bully algorithm, ZooKeeper.
+
+10. **Q10. What is split-brain in a distributed system?**
+    - Occurs when a network partition causes multiple nodes to believe they are the leader simultaneously, leading to inconsistent data and conflicting writes.
+    - **Mitigation:** Quorum-based voting, fencing tokens or distributed locks, majority-based leader election (e.g., ZooKeeper, Raft).
+
+11. **Q11. What is quorum-based replication?**
+    - Ensures a majority of nodes agree on read and write operations: `W + R > N` (where `N` = total replicas, `W` = write acknowledgments, `R` = nodes read from).
+    - **Example:** `N = 3`, `W = 2`, `R = 2` (`2 + 2 > 3`), ensuring consistency even with some node failures.
+
+12. **Q12. What is distributed locking?**
+    - Ensures only one node/process can access a shared resource at a time in a distributed system to prevent race conditions.
+    - **Common Approaches:** Redis (`SET NX` with expiry), ZooKeeper (ephemeral nodes), `etcd`, database-based locking.
+
+13. **Q13. What is clock skew, and why does it matter?**
+    - Difference in time between clocks of different machines due to hardware differences, network delays, or lack of sync.
+    - Matters because it affects event ordering, log timestamps, TTL/expiry, and distributed locks.
+    - **Mitigation:** Use NTP (Network Time Protocol) for clock synchronization.
+
+14. **Q14. What is idempotency in distributed systems?**
+    - Performing the same operation multiple times has the same effect as performing it once (important when requests are retried after network failures, e.g., `PUT /resource/1`, payment APIs).
+    - **Techniques:** Unique request/idempotency IDs, conditional writes, upsert operations.
+
+15. **Q15. How do distributed systems handle partial failures?**
+    - Use replication across multiple nodes, retry mechanisms with exponential backoff, timeouts and circuit breakers (prevent cascading failures), consensus algorithms (Raft, Paxos), graceful degradation, monitoring and alerting, and design for resilience (stateless services, idempotent APIs).
+
+---
+
+### Microservices Architecture
+
+1. **Q1. What is microservices architecture?**
+   - An architectural style where a large application is broken into small, independent services, each responsible for a specific business capability, developed, deployed, and scaled independently, communicating over a network (HTTP/gRPC) (e.g., Amazon, Netflix, Uber, Flipkart).
+
+2. **Q2. What is the difference between Monolithic and Microservices architecture?**
+
+   | Aspect | Monolithic | Microservices |
+   | --- | --- | --- |
+   | **Structure** | Single codebase | Multiple independent services |
+   | **Deployment** | Single deployable unit | Each service deployed independently |
+   | **Scalability** | Harder (scale entire app) | Scale individual services |
+   | **Tech stack** | Usually single stack | Different stacks allowed |
+   | **Fault isolation** | One failure can bring down app | Isolated failures per service |
+   | **Development** | Slower as codebase grows | Faster (small independent teams) |
+   | **Communication** | In-memory calls | Network (HTTP / gRPC / Queues) |
+   | **Use case** | Small to medium apps | Large, complex, high-scale apps |
+
+3. **Q3. What are the advantages and disadvantages of microservices?**
+   - **Advantages:** Independent development & deployment, better scalability, technology flexibility, fault isolation, faster time to market, supports large teams, easier to maintain small codebases.
+   - **Disadvantages:** Increased complexity, network latency, complex deployment & monitoring, distributed transactions are hard, more infrastructure cost, requires DevOps and automation, debugging and tracing are difficult.
+
+4. **Q4. How do you identify service boundaries?**
+   - Use business capabilities and domain boundaries (apply DDD principles).
+   - Look for bounded contexts, not technical layers.
+   - Consider data ownership and loose coupling; avoid creating too many tiny services (nanoservices).
+   - **Example (E-commerce):** User Service, Product Service, Order Service, Payment Service.
+
+5. **Q5. What is Domain-Driven Design (DDD)?**
+   - A software design approach focusing on the business domain and domain logic using ubiquitous language, bounded contexts, and domain models to align technical design with business requirements and identify clear service boundaries.
+
+6. **Q6. What is a bounded context in DDD?**
+   - A clearly defined boundary within which a specific domain model, data, rules, and ubiquitous language apply.
+   - Different bounded contexts may model the same concept differently (e.g., "Order" in Order Service vs "Order" in Inventory Service).
+
+7. **Q7. What is service discovery?**
+   - Automatically finding the network location (IP/port) of a service instance in a dynamic environment: services register with a service registry and look up other services at runtime (client-side or server-side discovery).
+   - **Examples:** Netflix Eureka, Consul, `etcd`, Kubernetes Service Discovery (DNS).
+
+8. **Q8. What is an API gateway in microservices?**
+   - A single entry point for all client requests to multiple microservices, hiding internal structure and handling routing, authentication, rate limiting, logging, monitoring, and request/response transformation.
+   - **Examples:** Nginx, Kong, AWS API Gateway, Apigee.
+
+9. **Q9. How do microservices communicate with one another?**
+   - **Synchronous communication:** HTTP/REST, gRPC — used for immediate responses; simple to implement.
+   - **Asynchronous communication:** Message queues (Kafka, RabbitMQ, SQS) — used for event-driven systems; decouples services and improves resilience.
+
+10. **Q10. What is the database-per-service pattern?**
+    - Each microservice owns its own database (services do not share the same database), providing data isolation, loose coupling, and freedom to choose the best database per service.
+    - Requires APIs/events to share data instead of direct DB access.
+
+11. **Q11. What is the difference between Orchestration and Choreography?**
+
+    | Aspect | Orchestration | Choreography |
+    | --- | --- | --- |
+    | **Control** | Central coordinator | Decentralized, event-driven |
+    | **Communication** | Coordinator sends commands | Services react to events |
+    | **Coupling** | Higher (depends on coordinator) | Lower (self-contained) |
+    | **Visibility** | Easier to track | Harder to track |
+    | **Failure handling** | Centralized | Distributed |
+    | **Examples** | Temporal, AWS Step Functions | Kafka, RabbitMQ (event-driven) |
+
+12. **Q12. What is the Circuit Breaker pattern?**
+    - Prevents a service from repeatedly calling a failing service: when failures exceed a threshold, the circuit opens to block requests for a cooldown period, then enters half-open state to test recovery.
+    - **Examples:** Netflix Hystrix, Resilience4j.
+
+13. **Q13. What is the Bulkhead pattern?**
+    - Isolates resources (separate thread pools, connection pools, or limits) for different services so a failure in one service does not affect others (preventing cascading failures, like compartments in a ship).
+
+14. **Q14. How do you handle distributed transactions in microservices?**
+    - Use the **Saga pattern** (choreography or orchestration) with compensating actions to ensure eventual consistency (e.g., if Payment fails after Order creation, cancel the order using a compensating transaction).
+
+15. **Q15. When should you avoid microservices?**
+    - When the application is small or simple, the team is small, services don't need independent scaling, operational complexity/cost outweighs benefits, or strong ACID transactions across entities are critical (early-stage startups/MVPs often do better with a monolith).
+
+---
+
+### Messaging Queues and Event-Driven Architecture
+
+1. **Q1. What is a message queue?**
+   - An asynchronous communication mechanism that stores messages in a queue until processed by a consumer, decoupling producer and consumer and increasing scalability and reliability (e.g., Kafka, RabbitMQ, SQS, Azure Service Bus).
+
+2. **Q2. What is the difference between a Message Queue and a Pub/Sub System?**
+
+   | Feature | Message Queue | Pub/Sub |
+   | --- | --- | --- |
+   | **Delivery model** | Point-to-point (1 consumer per message) | Broadcast to multiple subscribers |
+   | **Message retention** | Until consumed | Depends on system |
+   | **Consumers** | Single consumer (typically) | Multiple subscribers |
+   | **Use case** | Task processing, work queues | Event streaming, notifications |
+   | **Examples** | RabbitMQ, SQS | Kafka, Google Pub/Sub |
+
+3. **Q3. What is Event-Driven Architecture (EDA)?**
+   - A design pattern where services communicate via events (e.g., `OrderCreated`) published to an event bus (Kafka, Pub/Sub) rather than direct synchronous calls, allowing Email, Inventory, and Analytics services to react independently.
+   - Decouples services and enables scalability and real-time processing.
+
+4. **Q4. What is Apache Kafka?**
+   - A distributed event streaming platform (originally developed at LinkedIn) for high-throughput, low-latency, fault-tolerant real-time data pipelines, log aggregation, stream processing, and event-driven systems.
+   - **Key features:** High throughput, horizontal scalability, partitioning, replication, fault tolerance.
+
+5. **Q5. How do Topics, Partitions, and Offsets work in Kafka?**
+   - **Topic:** Logical channel/category for messages (e.g., `orders`).
+   - **Partition:** A topic is divided into partitions for scalability and parallelism; each partition is an ordered, immutable log.
+   - **Offset:** A unique, sequential ID for each message within a partition.
+
+6. **Q6. What is a Consumer Group in Kafka?**
+   - A set of consumers working together to consume a topic: each partition is consumed by only one consumer in the group at a time, enabling horizontal scaling and failover.
+   - Multiple consumer groups can read the same topic independently with separate offsets.
+
+7. **Q7. What is the difference between Kafka and RabbitMQ?**
+
+   | Feature | Kafka | RabbitMQ |
+   | --- | --- | --- |
+   | **Type** | Distributed event streaming platform | Traditional message queue (broker) |
+   | **Architecture** | Log-based, partitioned | Queue-based (AMQP) |
+   | **Throughput** | Very high | Moderate |
+   | **Ordering** | Per partition | Per queue |
+   | **Use case** | Event streaming, real-time data pipelines | Task queues, work distribution |
+   | **Examples** | LinkedIn, Uber | Traditional apps, microservices |
+
+8. **Q8. What is at-most-once message delivery?**
+   - Message is delivered at most once without retries; may result in message loss on failure.
+   - **Use case:** Non-critical data (e.g., analytics, logging).
+
+9. **Q9. What is at-least-once message delivery?**
+   - Message is guaranteed to be delivered at least once; duplicates are possible, so consumers must be idempotent.
+   - **Use case:** Most real-world applications.
+
+10. **Q10. What is exactly-once processing and what are its limitations?**
+    - Ensures a message is processed exactly once (no loss, no duplicates), achieved using idempotent producers, transactions, or deduplication.
+    - **Limitations:** Higher latency, increased complexity, and not always possible across external systems/side effects.
+
+11. **Q11. What is a Dead-Letter Queue (DLQ)?**
+    - A separate queue where failed or unprocessable messages are sent (due to invalid data, processing errors, or max retries exceeded) to aid debugging and reprocessing.
+
+12. **Q12. How does message ordering work in distributed queues?**
+    - Ensures messages are processed in a specific sequence.
+    - In Kafka, ordering is guaranteed **within a partition** (not across partitions); for global ordering, use a single partition (which reduces scalability).
+
+13. **Q13. What is backpressure in message processing?**
+    - Occurs when consumers cannot process messages as fast as producers generate them, causing growing queue sizes and higher latency.
+    - **Handled using:** Flow control, rate limiting, scaling consumers, pausing consumption, or buffering mechanisms.
+
+14. **Q14. What is the Transactional Outbox Pattern?**
+    - Ensures reliable event publishing with database transactions by storing events in an `outbox` table inside the **same DB transaction**, while a separate process reads the outbox and publishes events to the message queue.
+
+15. **Q15. How would you design a reliable event-driven notification system?**
+    - **Components:** Event producer (`OrderPlaced`), message queue (Kafka/RabbitMQ), notification service, worker/consumers (Email/SMS/Push), DLQ, monitoring.
+    - **Key considerations:** Scalability, fault tolerance, retries with backoff, idempotency, DLQ, at-least-once/exactly-once semantics, monitoring & alerting.
+
+---
+
+### API Design and Security
+
+1. **Q1. What makes a good API design?**
+   - Simple and intuitive -> easy to understand and use.
+   - Follows consistent naming conventions and standards (e.g., `GET /api/v1/users/{userId}`).
+   - Uses proper HTTP methods and status codes.
+   - Well-defined request/response structure (e.g., JSON) and proper error handling with meaningful messages.
+   - Versioning strategy to avoid breaking changes.
+   - Security (authentication, authorization, rate limiting).
+   - Well documented (e.g., OpenAPI/Swagger).
+   - Scalable, reliable, and backward compatible.
+
+2. **Q2. What is API versioning?**
+   - Maintaining multiple versions of an API so changes do not break existing clients.
+
+   | Approach | Example | Pros | Cons |
+   | --- | --- | --- | --- |
+   | **URL versioning** | `/api/v1/users` | Simple, widely used | Changes URL |
+   | **Header versioning** | `Version: v1` | Clean URLs | Less common |
+   | **Query parameter** | `/api?version=1` | Easy to implement | Not RESTful |
+   | **Content negotiation** | `Accept: application/vnd.api.v1+json` | Flexible | More complex |
+
+3. **Q3. What is idempotency in API design?**
+   - An API operation is idempotent if multiple identical requests have the same effect as a single request (`GET`, `PUT`, `DELETE` are idempotent; `POST` is not).
+   - **Use case:** Handling retries safely (e.g., due to network failures).
+
+4. **Q4. What is the difference between PUT and PATCH?**
+
+   | Aspect | PUT | PATCH |
+   | --- | --- | --- |
+   | **Meaning** | Replace entire resource | Partially update resource |
+   | **Request body** | Complete resource | Only fields to update |
+   | **Idempotent** | Yes | Not necessarily |
+   | **Use case** | Full update (`PUT /users/1`) | Partial update (`PATCH /users/1`) |
+   | **Example** | `{"name": "John", "age": 20}` | `{"age": 21}` |
+
+5. **Q5. How do pagination, filtering, and sorting work in APIs?**
+   - Used to efficiently fetch large datasets:
+     - **Pagination:** Splits data into pages (`page`, `size`/`limit`).
+     - **Filtering:** Returns only data matching conditions (`category=...`).
+     - **Sorting:** Orders results by a field (`sort=price&order=asc`).
+   - **Example:** `GET /api/v1/products?category=books&page=1&size=20&sort=price_asc`
+
+6. **Q6. What is API rate limiting?**
+   - Restricts the number of API requests a client can make in a given time window (e.g., 100 requests per minute per user) to prevent abuse, ensure fair usage, and maintain stability.
+   - **Common algorithms:** Fixed Window, Sliding Window, Token Bucket.
+
+7. **Q7. What is authentication?**
+   - The process of verifying the identity of a user or client (e.g., API Key, Basic Auth, OAuth 2.0, JWT, SSO).
+   - **Flow:** Client sends credentials -> Auth Server validates -> returns access token (e.g., JWT).
+
+8. **Q8. What is authorization?**
+   - Determines what an authenticated user is allowed to do (permissions) after authentication, based on roles, permissions, or attributes (e.g., a user can read data but not `DELETE /users/1`).
+
+9. **Q9. What is the difference between OAuth 2.0 and OpenID Connect (OIDC)?**
+
+   | Aspect | OAuth 2.0 | OpenID Connect (OIDC) |
+   | --- | --- | --- |
+   | **Purpose** | Authorization framework | Authentication layer on top of OAuth 2.0 |
+   | **Provides** | Access token for resource access | User identity (ID token) + Access token |
+   | **Main use case** | Access to APIs (e.g., Google Drive) | Single Sign-On (SSO) and user authentication |
+   | **Example** | Allow app to read files | Login with Google |
+
+10. **Q10. What is a JSON Web Token (JWT)?**
+    - A compact, self-contained token (`header.payload.signature`) used to securely transmit information between parties.
+    - **Header:** Algorithm and token type.
+    - **Payload:** Claims (e.g., user ID, role, expiry).
+    - **Signature:** Verifies token integrity.
+
+11. **Q11. What are access tokens and refresh tokens?**
+    - **Access token:** Short-lived token used to access protected resources.
+    - **Refresh token:** Long-lived token used to obtain a new access token when it expires.
+    - **Flow:** Client logs in -> Auth Server issues short-lived Access Token + long-lived Refresh Token.
+
+12. **Q12. What is Role-Based Access Control (RBAC)?**
+    - Access control model where permissions are assigned to roles and users are assigned to roles (e.g., Admin: read/write/delete; User: read only).
+
+13. **Q13. What is Attribute-Based Access Control (ABAC)?**
+    - Access control based on attributes of user, resource, and environment using flexible policies and conditions (e.g., allow access if `user.department == "sales"` and `resource.type == "report"`).
+
+14. **Q14. How do you protect an API against abuse and attacks?**
+    - Use authentication and authorization.
+    - Apply rate limiting and throttling.
+    - Perform input validation and sanitization (prevent injection attacks).
+    - Use HTTPS (TLS) and encrypt sensitive data.
+    - Use WAF, API Gateway, monitoring, and anomaly detection.
+    - Prevent common attacks: DDoS, SQL injection, XSS, CSRF, etc.
+
+15. **Q15. How would you design secure authentication for a multi-device application?**
+    - Use OAuth 2.0 + OpenID Connect for user authentication.
+    - Give each device its own refresh token (token binding).
+    - Use short-lived access tokens and long-lived refresh tokens.
+    - Support per-device token revocation (logout from a specific device).
+    - Store tokens securely (Keychain on iOS, Keystore/EncryptedSharedPreferences on Android, HttpOnly cookies on web).
+    - Implement Multi-Factor Authentication (MFA) for sensitive actions.
+
+---
+
+### Reliability, Fault Tolerance and Resilience
+
+1. **Q1. What is fault tolerance?**
+   - The ability of a system to continue operating correctly even when some components fail (achieved via redundancy, replication, failover, and proper error handling).
+   - Does not mean zero failures, but the ability to handle and recover from them.
+
+2. **Q2. What is the difference between reliability and availability?**
+
+   | Aspect | Reliability | Availability |
+   | --- | --- | --- |
+   | **Meaning** | Probability system works correctly without failures | Probability system is accessible and usable at a given time |
+   | **Focus** | Correctness and consistency over time | Uptime and accessibility |
+   | **Measured by** | MTBF (Mean Time Between Failures) | Uptime percentage (e.g., `99.9%`) |
+   | **Example** | System handles failures and produces correct results | System is reachable by users when needed |
+
+3. **Q3. What is redundancy in system design?**
+   - Having multiple copies of components so that if one fails, others can take over (hardware, server, data replication, network, multi-AZ/region).
+   - Used in load balancers, databases, DNS, storage, etc., to improve availability and fault tolerance.
+
+4. **Q4. What is graceful degradation?**
+   - System continues working with reduced functionality when some components fail (disabling non-critical features instead of failing completely, e.g., showing basic content if recommendation service is down).
+
+5. **Q5. What is a circuit breaker pattern?**
+   - Prevents a system from repeatedly calling a failing service: when failures exceed a threshold, the circuit opens (`Closed` -> `Open`) and blocks requests for a cooldown period, then enters `Half-Open` to test if the service has recovered.
+
+6. **Q6. What are retries and exponential backoff?**
+   - **Retry:** Re-sending a failed request (for transient failures).
+   - **Exponential backoff:** Increasing wait time exponentially between retries (`wait_time = base * 2^attempt`, e.g., `1s, 2s, 4s, 8s` with random jitter) to reduce load on the failing service.
+
+7. **Q7. Why can uncontrolled retries make an outage worse?**
+   - If many clients retry aggressively, they cause a **retry storm**, overloading an already failing service, consuming more resources, increasing latency, and cascading the failure to dependent services.
+   - **Solution:** Exponential backoff, jitter, rate limiting, and circuit breakers.
+
+8. **Q8. What is a timeout, and how should it be configured?**
+   - Maximum time to wait for a response from a service before failing/retrying.
+   - Configure connection, read, and write timeouts separately based on expected latency, SLA, and UX—typically slightly higher than the `p99` latency of the service.
+
+9. **Q9. What is bulkheading in a distributed system?**
+   - Isolating resources (separate thread pools, connection pools, queues, or instances per service—e.g., separating payment service pool from user service pool) so a failure in one component does not cascade to others.
+
+10. **Q10. What is failover, and how does it work?**
+    - Automatically switching to a backup resource when the primary resource fails (active-passive/standby or active-active), e.g., database failover to a replica or shifting traffic to another region.
+
+11. **Q11. What is disaster recovery?**
+    - Ability to recover the entire system after a major failure or disaster (region outage, data loss) using backups, replication, multi-region deployment, and a recovery plan focused on business continuity.
+
+12. **Q12. What are RTO and RPO?**
+    - **RTO (Recovery Time Objective):** Maximum acceptable time to restore the system after a failure.
+    - **RPO (Recovery Point Objective):** Maximum acceptable amount of data loss (time since last successful backup).
+
+13. **Q13. What is chaos engineering?**
+    - Intentionally injecting failures into a system to uncover weaknesses and improve reliability/resilience (tools: Chaos Monkey, Gremlin, AWS Fault Injection Simulator).
+
+14. **Q14. How do you design a system to survive failure of an entire Availability Zone (AZ)?**
+    - Deploy services across multiple Availability Zones (AZs).
+    - Use stateless services and replicated data stores (multi-AZ or multi-region).
+    - Use a global/multi-AZ load balancer to route traffic only to healthy AZs.
+    - Ensure automatic failover, health checks, and no single-AZ dependency.
+
+15. **Q15. How do you eliminate single points of failure (SPOF) in a critical service?**
+    - Identify all critical components (servers, databases, load balancers, network, DNS).
+    - Add redundancy for each component (multi-AZ/region, replication).
+    - Use auto-scaling, health checks, and automatic failover mechanisms.
+    - Regularly test with failover drills and chaos engineering.
+
+---
+
+### Storage Systems and File Processing
+
+1. **Q1. What is the difference between block, file, and object storage?**
+
+   | Aspect | Block Storage | File Storage | Object Storage |
+   | --- | --- | --- | --- |
+   | **Data unit** | Blocks (fixed size) | Files (hierarchical) | Objects (data + metadata) |
+   | **Access method** | Block level (e.g., via volume) | File system protocols | HTTP/REST API |
+   | **Use case** | Databases, VMs, high performance | Shared files (team collaboration) | Large unstructured data (images, videos, backups) |
+   | **Examples** | Amazon EBS, Azure Disk | NFS, SMB, Amazon EFS | Amazon S3, Google Cloud Storage, Azure Blob Storage |
+
+2. **Q2. What is object storage, and when should it be used?**
+   - Stores data as objects along with metadata in a flat namespace (no hierarchy), accessed via HTTP/REST APIs.
+   - Highly scalable, durable, and cost-effective; used for unstructured data like images, videos, backups, logs, ML datasets, and static files.
+
+3. **Q3. What is Amazon S3?**
+   - Amazon Simple Storage Service (S3) is a managed object storage service by AWS offering 11 nines (`99.999999999%`) durability, scalability, and availability.
+   - **Features:** Buckets, objects, versioning, lifecycle policies, access control (IAM), encryption, presigned URLs, multipart upload.
+   - **Use cases:** Static website hosting, backups, media storage, data lake.
+
+4. **Q4. What is a distributed file system?**
+   - Stores files across multiple machines while providing a single unified namespace, handling replication, fault tolerance, consistency, and scalability (e.g., HDFS, GFS, Amazon EFS, Ceph, GlusterFS).
+
+5. **Q5. What is data replication in storage systems?**
+   - Storing multiple copies of data on different nodes or regions (synchronous or asynchronous) for high availability, fault tolerance, and low latency across object storage, file systems, and databases.
+
+6. **Q6. What is erasure coding?**
+   - Splits data into multiple data and parity fragments stored across different nodes (e.g., 4 data blocks + 2 parity blocks can recover if any 2 nodes fail), providing durability comparable to replication at lower storage cost.
+
+7. **Q7. What is a presigned URL?**
+   - A time-limited URL granting temporary access to a file in object storage (e.g., S3) without sharing credentials, specifying expiry time and allowed operations (`GET`/`PUT`). Used for secure upload/download.
+
+8. **Q8. How would you design a file upload service for large files?**
+   - Use **multipart upload** to upload large files in chunks.
+   - Client requests an `uploadId` and presigned URLs for each part from the Upload Service.
+   - Client uploads parts in parallel directly to Object Storage (e.g., S3).
+   - Track uploaded parts progress in DB; once all parts upload, complete upload to combine parts.
+   - Handle failures with retries and checksum validation.
+
+9. **Q9. What is multipart upload?**
+   - Splits a large file into smaller numbered parts uploaded independently and then combined into the final file, enabling faster, reliable, and resumable uploads.
+
+10. **Q10. How would you design a secure file download service?**
+    - Authenticate and authorize user (e.g., via user token) and check permissions before generating a short-lived presigned URL over HTTPS.
+    - Client downloads directly from S3 using the presigned URL; for extra-sensitive files, stream through the backend if needed.
+
+11. **Q11. How do you store and serve images efficiently?**
+    - Store original and resized versions (thumbnail, medium, large) in object storage (S3).
+    - Use a CDN (e.g., CloudFront) for low-latency delivery.
+    - Use efficient formats (`WebP`, `JPEG`) and proper caching headers.
+
+12. **Q12. How do you design a video storage and streaming platform?**
+    - Store videos in object storage; use multipart upload for large videos.
+    - Transcode videos into multiple resolutions (`240p`, `480p`, `720p`, `1080p`).
+    - Store metadata (title, codec, duration) in DB.
+    - Use CDN and `HLS`/`DASH` for adaptive bitrate streaming based on client bandwidth.
+
+13. **Q13. What is metadata storage in a file-processing system?**
+    - Stores file info (name, size, type, owner, creation time, permissions, tags, storage location) in a database (SQL/NoSQL) instead of object storage, enabling fast search, indexing, access control, and file management.
+
+14. **Q14. How do you handle duplicate file uploads?**
+    - Compute a cryptographic hash (e.g., `MD5`/`SHA-256`) of the file, check if the hash exists in metadata DB, and reuse/reference the existing file instead of re-uploading. Can also use content-defined chunking for large files.
+
+15. **Q15. How would you design a storage system for billions of files?**
+    - Use distributed object storage with horizontal scaling.
+    - Use consistent hashing or partitioning for metadata storage in a scalable DB (e.g., DynamoDB, Cassandra).
+    - Use CDN and caching for hot files.
+    - Use erasure coding or replication for durability.
+    - Support lifecycle policies (move old files to cheaper storage), monitoring, and automatic healing.
+
+---
+
+### Search Indexing and Data Processing
+
+1. **Q1. How does a search engine work at a high level?**
+   - **Crawling:** Fetches web pages using bots.
+   - **Indexing:** Parses content and builds an inverted index.
+   - **Query processing:** Analyzes query (tokenization, spelling correction, ranking).
+   - **Ranking:** Ranks results using algorithms (TF-IDF, BM25, PageRank, ML models).
+   - **Serving:** Returns top-K results with low latency.
+
+2. **Q2. What is an inverted index?**
+   - A data structure mapping terms (words) to a postings list of document IDs containing that term (often along with term frequency, position in document, and metadata) for fast full-text search.
+
+3. **Q3. What is Elasticsearch?**
+   - A distributed, open-source search and analytics engine built on Apache Lucene providing full-text search, real-time indexing, aggregations, REST API, horizontal scalability, rich query DSL, and schema-less JSON documents (used for log search, product search, app search).
+
+4. **Q4. What is the difference between database search and full-text search?**
+
+   | Aspect | Database Search | Full-Text Search |
+   | --- | --- | --- |
+   | **Data type** | Structured data | Unstructured text |
+   | **Matching** | Exact match | Relevance-based (partial, fuzzy) |
+   | **Index** | B-tree, hash index | Inverted index |
+   | **Query** | SQL (`WHERE`, `LIKE`) | Full-text query (`BM25`, `TF-IDF`) |
+   | **Use case** | User records, transactions | Documents, articles, product search |
+   | **Example** | MySQL, PostgreSQL | Elasticsearch, Solr |
+
+5. **Q5. What is autocomplete, and how would you implement it?**
+   - Suggests possible completions in real time as a user types.
+   - **Approaches:** 1) In-memory Trie for prefix search; 2) Search engine (Elasticsearch) with prefix queries; 3) Rank suggestions using popularity/frequency.
+
+6. **Q6. What is prefix search?**
+   - Finds all terms starting with a given prefix (e.g., `"app"` -> `["apple", "application", "appointment"]`), commonly implemented with a Trie or inverted index for autocomplete and search suggestions.
+
+7. **Q7. What is fuzzy search?**
+   - Finds results even when a query has typos or approximate matches (e.g., `"systm"` -> `"system"`, `"systems"`), using Levenshtein Edit Distance, n-grams, or phonetic matching.
+
+8. **Q8. What is a recommendation engine?**
+   - Suggests relevant items (products, videos, content) based on user behavior, history, preferences, and item features/metadata.
+   - **Types:** Collaborative filtering, content-based filtering, hybrid.
+
+9. **Q9. What is collaborative filtering?**
+   - Recommends items based on the behavior of similar users using a user-item ratings matrix (user-based and item-based, e.g., "users who watched X also watched Y").
+
+10. **Q10. What is content-based filtering?**
+    - Recommends items similar to what the user has liked before using item features/metadata (e.g., genre, category, keywords—if a user watches sci-fi movies, recommend other sci-fi movies).
+
+11. **Q11. What is a data pipeline?**
+    - A set of processes to collect, ingest (APIs, Kafka, Kinesis), process/transform (batch/stream), store, and serve data from source to destination for analytics, ML, reporting, and real-time dashboards.
+
+12. **Q12. What is the difference between batch and stream processing?**
+
+    | Aspect | Batch Processing | Stream Processing |
+    | --- | --- | --- |
+    | **Data type** | Large, static datasets | Real-time, continuous data |
+    | **Processing time** | Scheduled (hourly, daily) | Real-time (low latency) |
+    | **Use case** | ETL, analytics, ML training | Real-time analytics, monitoring, fraud detection |
+    | **Tools** | Hadoop, Spark (batch) | Apache Flink, Spark Streaming, Kafka Streams |
+    | **Latency** | Higher (minutes to hours) | Lower (milliseconds to seconds) |
+
+13. **Q13. What is Apache Spark?**
+    - A distributed data processing engine for large-scale analytics supporting batch, stream, ML, and graph processing with in-memory computation and APIs in Scala, Python, and Java (used for ETL, analytics, ML pipelines).
+
+14. **Q14. What is Apache Flink?**
+    - A distributed stream processing engine designed for stateful, real-time data processing supporting exactly-once processing, event-time processing, windowing, low latency, and fault tolerance.
+
+15. **Q15. How would you design a real-time analytics pipeline?**
+    - **Flow:** `Clients (events/logs)` -> `Message Queue (Kafka)` -> `Stream Processing (Flink)` -> `Analytical Store (Cassandra / ClickHouse)` -> `Real-time Dashboards (Grafana / custom UI)`.
+
+---
+
+### Concurrency and Performance Optimization
+
+1. **Q1. What is concurrency in system design?**
+   - Multiple tasks making progress within overlapping time periods (not necessarily simultaneously) using multi-threading, async I/O, and event-driven systems to handle concurrent requests and background tasks efficiently.
+
+2. **Q2. What is the difference between concurrency and parallelism?**
+
+   | Aspect | Concurrency | Parallelism |
+   | --- | --- | --- |
+   | **Meaning** | Multiple tasks make progress over time | Multiple tasks run at the exact same time |
+   | **Execution** | May run on a single core (time-slicing) | Runs on multiple cores/CPUs |
+   | **Goal** | Better responsiveness and resource utilization | Higher throughput and faster execution |
+   | **Example** | Async programming, multi-threading | Multi-threading on multi-core, distributed systems |
+
+3. **Q3. What is a race condition?**
+   - Occurs when multiple threads/processes access and modify shared data concurrently without proper synchronization, leading to inconsistent results (e.g., two threads reading `counter = 5` and both incrementing to `6` instead of `7`).
+
+4. **Q4. What is a mutex?**
+   - A mutual exclusion synchronization primitive allowing only **one thread** to enter a critical section and access a shared resource at a time; others block until the lock is released.
+
+5. **Q5. What is a semaphore?**
+   - Controls access to a resource by maintaining a count of available permits (`counting semaphore` allows N threads; `binary semaphore` is 0 or 1). Unlike a mutex, it can allow multiple threads concurrently.
+
+6. **Q6. What is thread safety?**
+   - Code is thread-safe if it can be executed concurrently by multiple threads without causing inconsistent results, achieved using locks, immutable data, or atomic operations.
+
+7. **Q7. What is a deadlock?**
+   - Occurs when two or more threads wait for each other to release resources (`Thread A` holds `Lock1`, waits for `Lock2`; `Thread B` holds `Lock2`, waits for `Lock1`).
+   - **Coffman Conditions:** Mutual exclusion, Hold and wait, No preemption, Circular wait.
+
+8. **Q8. What is the difference between synchronous and asynchronous processing?**
+
+   | Aspect | Synchronous | Asynchronous |
+   | --- | --- | --- |
+   | **Execution** | Request waits for response | Request does not wait |
+   | **Response time** | Higher (blocking) | Lower (non-blocking) |
+   | **Use case** | Simple operations, immediate results | Long-running tasks, improve scalability |
+   | **Example** | REST API request | Message queue, async job, event-driven systems |
+
+9. **Q9. What is an asynchronous job queue?**
+   - Stores tasks (jobs) in a queue (Kafka, RabbitMQ, AWS SQS, Celery, Sidekiq) to be processed asynchronously by background workers (e.g., sending emails, generating reports, video processing), decoupling request handling from heavy execution.
+
+10. **Q10. What is connection pooling, and how does it improve performance?**
+    - Maintains a pool of pre-opened connections to a database or external service for reuse instead of opening/closing one per request, eliminating handshake/auth overhead, reducing latency, and handling higher concurrency.
+
+11. **Q11. What is batching, and when is it useful?**
+    - Grouping multiple small operations/requests together and processing them as a single request (e.g., inserting 100 records in one DB query instead of 100 individual queries) to reduce per-request overhead and improve throughput.
+
+12. **Q12. What is the N+1 query problem?**
+    - Running 1 query to fetch a list of N items (e.g., 100 users) and then N additional queries to fetch related data for each item (101 total queries).
+    - **Solution:** Use `JOIN`, eager loading, batch queries (`IN`), or caching.
+
+13. **Q13. How do you identify performance bottlenecks in a backend service?**
+    - Use monitoring and profiling tools (metrics, logs, distributed tracing).
+    - Check CPU, memory, disk I/O, network, and DB query latency.
+    - Analyze slow queries and API response times (`p95`/`p99`).
+    - Use load testing to reproduce issues and flame graphs to profile slow functions.
+    - Check external dependencies (DB, third-party APIs).
+
+14. **Q14. How do you optimize a system with high CPU utilization?**
+    - Profile to find CPU-intensive code; optimize algorithms and data structures.
+    - Use caching to avoid repeated computations.
+    - Reduce unnecessary serialization/deserialization.
+    - Use asynchronous or batch processing.
+    - Scale horizontally (more instances) or use multi-threading/parallelism.
+
+15. **Q15. How do you improve response times without compromising reliability?**
+    - Use caching (in-memory, CDN) to reduce latency.
+    - Optimize database queries and use proper indexing.
+    - Use async processing and background jobs for non-critical tasks.
+    - Use connection pooling and batching.
+    - Use load balancing and horizontal scaling.
+    - Configure proper timeouts, retries with backoff, and circuit breakers; monitor SLAs and maintain redundancy.
+
+---
+
+### Observability, Monitoring and Deployment
+
+1. **Q1. What is observability in system design?**
+   - The ability to understand the internal state of a system from its external outputs (**logs, metrics, and traces**), enabling root cause analysis and debugging beyond basic monitoring.
+
+2. **Q2. What is the difference between monitoring and observability?**
+
+   | Aspect | Monitoring | Observability |
+   | --- | --- | --- |
+   | **Definition** | Tracks known metrics and alerts on thresholds | Helps understand unknown issues and root causes |
+   | **Scope** | Predefined metrics (CPU, memory, latency) | Logs, metrics, traces with deeper analysis |
+   | **Approach** | Reactive (detects issues) | Proactive + investigative |
+   | **Goal** | Know if system is healthy | Understand why an issue happened |
+   | **Example** | `CPU > 80%` alert | Trace a slow request across services |
+
+3. **Q3. What are logs, metrics, and traces?**
+   - **Logs:** Detailed, timestamped unstructured/structured text records of events (what happened, e.g., Elasticsearch).
+   - **Metrics:** Numerical time-series measurements over time for monitoring and alerting (how the system is performing, e.g., Prometheus).
+   - **Traces:** End-to-end request flow tracking calls and latencies across services (e.g., Jaeger).
+
+4. **Q4. What is distributed tracing?**
+   - Tracks a request across multiple microservices (e.g., `Trace ID: abc123` showing Client -> Service A `20ms` -> Service B `50ms` -> Service C `30ms` -> DB `40ms`, Total `140ms`) to identify slow services and bottlenecks.
+   - **Tools:** Jaeger, Zipkin, AWS X-Ray, OpenTelemetry.
+
+5. **Q5. What is correlation ID propagation?**
+   - Adding a unique ID (e.g., `X-Request-ID: 123` or `Trace-ID`) to each request and propagating it across all downstream service calls so logs, metrics, and traces for the same request can be correlated.
+
+6. **Q6. What is the RED method for monitoring services?**
+   - Used for request-based services (e.g., HTTP APIs):
+     - **Rate:** Requests per second / throughput.
+     - **Errors:** Rate of failed requests (`4xx`/`5xx` count).
+     - **Duration:** Request latency distribution (`p95`, `p99` response time).
+
+7. **Q7. What is the USE method for resource monitoring?**
+   - Used for system resources (CPU, memory, disk, network):
+     - **Utilization:** How much of the resource is used (`% CPU`, memory, disk).
+     - **Saturation:** Demand queued on the resource (CPU run queue length).
+     - **Errors:** Resource errors (disk I/O errors, packet drops).
+
+8. **Q8. What is Prometheus?**
+   - An open-source monitoring and alerting tool that collects and stores time-series metrics using a pull-based scraping model (`/metrics`), supports `PromQL` queries, and pairs with Grafana for visualization.
+
+9. **Q9. What is Grafana?**
+   - An open-source visualization and alerting tool used to build dashboards for metrics, logs, and traces across multiple data sources (Prometheus, Elasticsearch, Jaeger, etc.).
+
+10. **Q10. What is the difference between blue-green and canary deployment?**
+
+    | Aspect | Blue-Green Deployment | Canary Deployment |
+    | --- | --- | --- |
+    | **Traffic switch** | Switches 100% traffic to new version at once | Gradually shifts small % of traffic (e.g., `10%` -> `100%`) |
+    | **Risk** | Lower risk, easy rollback | Lower risk, validates with real users |
+    | **Resource usage** | Requires duplicate environment (blue & green) | Only small % on new version |
+    | **Rollback** | Quick (switch back to old environment) | Stop rollout and redirect traffic |
+    | **Use case** | Fast and simple rollback needed | Gradual validation with real traffic |
+
+11. **Q11. What is a rolling deployment?**
+    - Gradually replaces old instances (`v1`) with new ones (`v2`) with zero downtime, maintaining availability (commonly used in Kubernetes).
+
+12. **Q12. What is containerization?**
+    - Packaging an application and its dependencies into a lightweight, portable container (e.g., Docker) to ensure a consistent environment across dev, test, and production.
+
+13. **Q13. What is Kubernetes, and why is it used?**
+    - Kubernetes (K8s) is an open-source container orchestration platform used to deploy, manage, and scale containerized applications—handling scheduling, scaling, self-healing, and load balancing.
+
+14. **Q14. What is autoscaling?**
+    - Automatically increasing or decreasing the number of instances based on demand (CPU, memory, traffic) in cloud platforms and Kubernetes (HPA).
+
+15. **Q15. How would you monitor and deploy a critical production service safely?**
+    - Add comprehensive monitoring (RED/USE metrics, logs, traces, alerts).
+    - Use blue-green or canary deployment with health checks.
+    - Set up automated rollback on errors.
+    - Monitor key metrics (latency, error rate, resource usage) post-deployment.
+    - Use feature flags and gradual traffic rollouts, with an incident response and alerting system in place.
+
+---
+
+### System Design Patterns and Architecture Trade-offs
+
+1. **Q1. What is the Repository pattern?**
+   - Abstracts data access logic and provides a clean interface to the underlying data source (DB, API, etc.) so business logic can switch databases (e.g., MySQL to MongoDB) without changing.
+
+2. **Q2. What is the CQRS pattern?**
+   - **Command Query Responsibility Segregation** separates write operations (Commands -> Write Model -> Primary DB) and read operations (Queries -> Read Model -> denormalized Read DB) for better scalability, performance, and complex read handling.
+
+3. **Q3. What is Event Sourcing?**
+   - Instead of storing only current state, stores an immutable sequence of events in an append-only Event Store describing all state changes; current state is rebuilt by replaying events (useful for audit, history, debugging—e.g., bank transactions, order status).
+
+4. **Q4. What is the Saga pattern?**
+   - Manages distributed transactions across multiple services by breaking a transaction into local transactions with compensating actions if any step fails (via choreography or orchestration), e.g., `Order -> Payment -> Inventory -> Shipping`.
+
+5. **Q5. What is the Strangler Fig pattern?**
+   - Enables gradual, low-risk migration from a monolith to microservices by building new features as separate services and incrementally routing traffic from the legacy monolith to the new services via a router/API Gateway.
+
+6. **Q6. What is the Sidecar pattern?**
+   - A separate helper container/service running alongside the main application container (in the same pod/VM) to handle cross-cutting concerns like logging, monitoring, security, and service discovery (e.g., Envoy service mesh sidecar, log collector).
+
+7. **Q7. What is the Ambassador pattern?**
+   - A separate local proxy container handling outgoing network communication from the application to external services (providing TLS, retries, circuit breaking—e.g., Envoy ambassador proxy).
+
+8. **Q8. What is the Adapter pattern in software architecture?**
+   - Acts as a bridge between two incompatible interfaces, converting the interface of a class or third-party service into the interface the client expects.
+
+9. **Q9. What is the API Composition pattern?**
+   - Combines data from multiple microservices through an aggregation layer (API Gateway or dedicated Backend-for-Frontend / BFF) to return a single response to clients, reducing multiple client round trips.
+
+10. **Q10. What is materialized view maintenance?**
+    - A materialized view is a precomputed, stored query result; maintenance keeps it updated when underlying data changes via batch updates, triggers, or real-time stream processing—improving read speed at the cost of storage and update overhead.
+
+11. **Q11. What is the difference between CQRS and Event Sourcing?**
+
+    | Aspect | CQRS | Event Sourcing |
+    | --- | --- | --- |
+    | **Core idea** | Separate read and write models | Store all changes as events |
+    | **Data storage** | Different models (read DB, write DB) | Event store (append-only) |
+    | **Focus** | Performance and scalability | Audit, history, and state reconstruction |
+    | **Can be used together?** | Yes (CQRS can use Event Sourcing for write model) | Yes (Event Sourcing is often used with CQRS) |
+    | **Example** | Read from Elasticsearch, write to MySQL | Store order events instead of only current order state |
+
+12. **Q12. What is the difference between Choreography and Orchestration?**
+
+    | Aspect | Choreography | Orchestration |
+    | --- | --- | --- |
+    | **Control** | No central controller; services react to events | Central orchestrator manages the flow |
+    | **Communication** | Event-driven (pub/sub) | Direct commands from orchestrator |
+    | **Coupling** | Loosely coupled | More tightly coupled |
+    | **Complexity** | Harder to manage for complex flows | Easier to manage and monitor |
+    | **Example** | Order service publishes `OrderCreated` event | Orchestrator calls Payment -> Inventory -> Shipping |
+
+13. **Q13. When should you use synchronous communication instead of asynchronous messaging?**
+    - When low latency and an immediate response are required.
+    - When the operation is simple and quick (e.g., reading data, user login, fetching user profile, real-time validation).
+    - When strong consistency is needed or the caller needs the result before proceeding.
+
+14. **Q14. How do you decide between consistency and latency?**
+    - Strong consistency increases latency (requires coordination), whereas eventual consistency offers lower latency and higher availability.
+    - Match business requirements (payments require strong consistency; social feeds can be eventual) and use caching, read replicas, and async processing where acceptable.
+
+15. **Q15. How do you evaluate architectural trade-offs in a system design interview?**
+    1. Understand requirements (scale, latency, consistency, cost, team skills).
+    2. Identify multiple possible approaches.
+    3. Compare trade-offs (performance, scalability, consistency, complexity, cost, maintainability).
+    4. Explain pros, cons, and reasoning clearly.
+    5. Show awareness of real-world constraints (time, team, infrastructure, reliability).
+
+---
+
+### Popular System Design Problems — Part 1
+
+1. **Q1. How would you design a URL shortener like Bitly?**
+   - Generate a short unique ID (e.g., Base62 encoding) for a long URL and store `shortURL -> longURL` in DB.
+   - Redirect users (`301`/`302`) with low latency and high availability using a Load Balancer, URL Shortener Service, Redis cache, DB, and analytics for popular links.
+
+2. **Q2. How would you design a rate limiter?**
+   - Limit requests per user/IP/API key within a time window using algorithms like Token Bucket, Leaky Bucket, Fixed Window, or Sliding Window.
+   - Store counters in Redis for distributed enforcement and return `429 Too Many Requests` when exceeded.
+
+3. **Q3. How would you design a notification service?**
+   - Support multiple channels (email, SMS, push, in-app), templates, user preferences, high throughput, retries, and delivery tracking.
+   - Flow: `Application -> Notification Service -> Message Queue (Kafka/RabbitMQ) -> Worker Services (email/SMS/push) -> 3rd-Party Providers`.
+
+4. **Q4. How would you design a distributed cache?**
+   - Use an in-memory key-value store (Redis/Memcached) with replication and sharding for high availability.
+   - Use consistent hashing for key distribution, plus TTL, eviction policies (LRU), and cache invalidation strategies.
+
+5. **Q5. How would you design a Pastebin service?**
+   - Allow users to paste and share text/code, generate a unique short ID with optional expiry time, support public/private pastes and syntax highlighting, and store content in DB / Object Storage.
+
+6. **Q6. How would you design a file-sharing service like Google Drive?**
+   - Support large file uploads (multipart upload), versioning, shareable links, and access control/permissions.
+   - Store files in Object Storage (e.g., S3) with metadata in DB, plus CDN and background processing.
+
+7. **Q7. How would you design a photo-sharing platform like Instagram?**
+   - Support image upload, storage, feed, likes, and comments.
+   - Store images in Object Storage with CDN, handle media processing (resizing, thumbnails), generate feeds (fanout/pull), and use caching and sharding for scalability.
+
+8. **Q8. How would you design a news feed?**
+   - Collect posts from followed users/pages using push-based (fanout) or pull-based (or hybrid) models.
+   - Rank posts using engagement score, recency, and ML; store feeds in Redis cache for fast retrieval.
+
+9. **Q9. How would you design a chat application?**
+   - Support 1-to-1 and group chats with real-time delivery via WebSockets (`Client -> Load Balancer -> Chat Service -> DB [NoSQL with indexing]`), Presence Service (Redis), and Push Notifications for offline messages, read receipts, and typing indicators.
+
+10. **Q10. How would you design a real-time messaging service like WhatsApp?**
+    - Global scale, low latency, high availability using persistent WebSocket connections (`Client -> Gateway -> Message Service -> Sharded Message Store`), Presence Service, Push Notifications, delivery guarantees (`ack`/retry), end-to-end encryption, and multi-region sharded architecture.
+
+11. **Q11. How would you design a video streaming platform like YouTube?**
+    - Support video upload, async processing, and transcoding into multiple bitrates; store videos in Object Storage, distribute via CDN with adaptive bitrate streaming (`HLS`/`DASH`), and build search and recommendation systems.
+
+12. **Q12. How would you design a music streaming service like Spotify?**
+    - Store and stream audio files via CDN (`HLS`) for low latency; manage playlists, likes, and user preferences; build collaborative/content-based recommendation systems; handle a large music catalog and user data.
+
+13. **Q13. How would you design a search autocomplete service?**
+    - Provide real-time suggestions as the user types using a Trie / Prefix Tree or search index (Elasticsearch), ranked by query popularity, with caching and precomputed suggestions for high QPS.
+
+14. **Q14. How would you design a web crawler?**
+    - Distributed crawlers pulling URLs from a URL Frontier (queue), fetching/indexing pages (`Crawler -> Content Storage & Indexer`), handling politeness (rate limiting), `robots.txt`, and duplicate content detection.
+
+15. **Q15. How would you design a distributed job scheduler?**
+    - Schedule and execute background jobs (cron jobs, emails, data processing) reliably with persistent job metadata in DB (`Scheduler Service -> DB [job metadata] -> Job Queue -> Workers -> Monitor & Retry`), supporting retries, failure handling, and high availability.
+
+---
+
+### Popular System Design Problems — Part 2
+
+1. **Q1. How would you design an e-commerce platform like Amazon?**
+   - Key services: User, Search, Cart, Order, Payment, Inventory, Delivery using microservices and event-driven architecture.
+   - Scale reads (product search) with caching & Elasticsearch; scale writes (orders) with DB sharding (`Client -> API Gateway -> Microservices -> Sharded DB`).
+
+2. **Q2. How would you design an online payment system?**
+   - Handle payment initiation, validation, routing to Payment Gateway/banks, security, idempotency, retries, transaction state storage, and reconciliation (`Client -> Payment Service -> DB [transactions] & Message Queue [events] -> Payment Gateway`).
+
+3. **Q3. How would you design a digital wallet?**
+   - Maintain user balance and transactions supporting top-up, send, receive, and withdraw using transactional updates and a Fraud/Rules Engine (`User -> Wallet Service -> Fraud/Rules Engine -> DB`).
+
+4. **Q4. How would you design a ticket booking system?**
+   - Handle high concurrent requests for limited seats using DB locking / optimistic concurrency, a queue, and a short reservation window (e.g., 5–10 mins via Redis seat lock: `User -> Booking Service -> Seat Lock [Redis] & DB`).
+
+5. **Q5. How would you design a ride-hailing service like Uber?**
+   - Real-time driver matching based on live location stored in a geo-hash / spatial index (`Map Service`), surge pricing, ETA, and trip lifecycle tracking (`Rider -> Matching Service -> Trip Service -> DB [trips]`).
+
+6. **Q6. How would you design a food delivery / order fulfillment service (e.g., UberEats / DoorDash)?**
+   *(Note: Source slide repeated the Google Drive title from Part 1 over an Order/Delivery/Notification service architecture diagram; preserved here with its distinct architecture.)*
+   - Handle order placement, restaurant/delivery partner dispatch, real-time tracking, and notifications using `User -> Order Service -> Delivery Service & Notification Service -> DB`.
+
+7. **Q7. How would you design a hotel reservation system?**
+   - Search hotels with filters (location, price, dates), check availability, book rooms, and handle cancellations and inventory updates (`Client -> Search Service / Booking Service -> Inventory DB`).
+
+8. **Q8. How would you design a stock trading platform?**
+   - Low-latency order placement and live market data streaming via WebSocket/Kafka and an Order Matching Engine (`Client -> API -> Order Service -> Matching Engine -> DB [orders]`, plus `Market Data Stream -> WebSocket Server -> Client`).
+
+9. **Q9. How would you design a logging and monitoring service?**
+   - Collect logs from services via agents (`App -> Log Agent [Fluentd/Beats] -> Log Pipeline [Kafka] -> Storage [Elasticsearch] -> Visualization [Kibana/Grafana] & Alerting`).
+
+10. **Q10. How would you design a metrics collection system?**
+    - Collect time-series metrics using pull (Prometheus `/metrics`) or push (StatsD) models, store in a Time-Series DB (TSDB), visualize with Grafana dashboards, and configure alerts.
+
+11. **Q11. How would you design a social network like LinkedIn?**
+    - Manage profiles, connections, posts, and jobs using a graph database / adjacency lists for connections (`Connection Service [graph + relational]`), plus `Profile Service`, `Feed Service` with ranking and caching, behind an API Gateway.
+
+12. **Q12. How would you design a recommendation system?**
+    - Collect user interactions (clicks, views, likes) via a Data Pipeline (`Kafka + Spark` offline/online) into a Feature Store, and serve predictions via a Recommendation Service using collaborative filtering, content-based, and hybrid models.
+
+13. **Q13. How would you design an online collaborative document editor (e.g., Google Docs)?**
+    - Support concurrent editing with Operational Transformation (OT) or CRDTs to merge changes, synced in real time via WebSocket servers and persisted in DB (`User A / User B -> WebSocket Server -> OT/CRDT -> DB`).
+
+14. **Q14. How would you design an online multiplayer gaming service?**
+    - Manage game sessions, matchmaking, and state synchronization using low-latency authoritative game servers (`UDP`/`WebSocket`), scaled globally with region-based edge load balancers (`Client -> Region/LB [edge] -> Matchmaking Service -> Authoritative Game Server -> DB [player data]`).
+
+15. **Q15. How would you design a live streaming platform?**
+    - Ingest video from streamers (`RTMP`/`WebRTC`), transcode into multiple bitrates (`HLS`/`DASH`), distribute globally via CDN for low latency, and handle live comments (`Chat Service` via WebSockets) and viewer counts (`Analytics`).
+
+---
+
+## System Design Trade-Offs
+
+### 30 Core System Design Trade-Offs
+
+1. Monolith vs Microservices
+2. SQL vs NoSQL
+3. REST vs GraphQL
+4. Synchronous vs Asynchronous Processing
+5. Direct API Calls vs Message Queues
+6. Stateless vs Stateful Services
+7. JWT Tokens vs Server-Side Sessions
+8. Polling vs WebSockets / Server-Sent Events
+9. Strong vs Eventual Consistency
+10. Consistency vs Availability (During a Network Partition)
+11. Normalization vs Denormalization
+12. Single Primary Database vs Read Replicas
+13. One Database vs Sharding
+14. Offset vs Cursor Pagination
+15. Caching vs Direct Database Reads
+16. Cache-Aside vs Write-Through Caching
+17. Object Storage vs Database File Storage
+18. Optimistic vs Pessimistic Locking
+19. Database Transaction vs Saga
+20. At-Most-Once vs At-Least-Once Delivery
+21. Idempotency vs Naive Retries
+22. Retry vs Circuit Breaker
+23. FIFO vs Priority Queues
+24. Fail Fast vs Graceful Degradation
+25. Vertical vs Horizontal Scaling
+26. Latency vs Throughput
+27. Batch Processing vs Real-Time Processing
+28. Rate Limiting vs Concurrency Limiting
+29. CDN vs Origin Server Delivery
+30. Active-Active vs Active-Passive Multi-Region
+
+---
+
+### Trade-Off Deep Dives
+
+#### Trade-Off #7: JWT Tokens vs Server-Side Sessions
+
+- **The Question:** Where should login session information live?
+- **Engineering Lens:** Authentication state is not simply a choice between "old" and "modern" technology. Server-side sessions make revocation and centralized control straightforward, while JWTs reduce repeated session lookups but make lifecycle, expiry, and revocation more nuanced.
+  - Treat token contents as readable claims unless encryption is explicitly provided.
+  - Short lifetimes and refresh strategies matter when tokens must be revoked quickly.
+  - Choose around client types, threat model, operational controls, and authorization needs.
+- **Option A — Server-Side Sessions:**
+  - The server stores session data and gives the browser a session identifier.
+  - **Choose when:** You want straightforward session revocation and server-controlled login state.
+- **Option B — JWT Tokens:**
+  - A signed token carries claims that a server can verify without looking up a session on every request.
+  - **Choose when:** Token-based authentication fits your services, clients, and authorization architecture.
+- **Example:** A traditional web application may use secure session cookies; a service API may accept short-lived access tokens.
+- **Watch Out:** JWTs are not automatically more secure or more scalable. Revoking them before expiry requires extra infrastructure, and sensitive information should not be placed in readable token claims.
+- **At Scale:** Token-based auth still needs a reliable revocation and rotation strategy; server-side sessions centralize control but require shared session storage (e.g., Redis) across multiple app instances. Security, expiry, refresh, logout, and key rotation matter more than the token format itself.
+- **Interview Framing:** Discuss lifecycle and revocation, not just token size or statelessness.
+
+#### Trade-Off #21: Idempotency vs Naive Retries
+
+- **The Question:** What happens when a client retries a request after a timeout?
+- **Engineering Lens:** Retries are only safe when repeating the operation does not accidentally repeat the business effect. Idempotency turns an uncertain network outcome into predictable application behavior by allowing the same request or event to be recognized and safely replayed.
+  - Identify the business operation before adding automatic retries.
+  - Use an idempotency key or durable operation identifier where duplicate effects would be harmful.
+  - Keep the idempotency record long enough to cover realistic retry and replay windows.
+- **Option A — Naive Retry:**
+  - Client sends the operation again without checking whether the first attempt already succeeded.
+  - **Risk:** One user action can create duplicate orders, charges, or LLM requests.
+- **Option B — Idempotent Processing:**
+  - System associates retries with the same operation identifier and recognizes requests already processed.
+  - **Choose when:** A repeated request must not repeat the business effect (payments, order creation, costly API calls).
+- **Example:** If an order request times out, the client retries with the same idempotency key; the server returns the stored result instead of creating another order.
+- **Watch Out:** The server must store and check the key atomically/safely, define its retention period, and reject incompatible reuse of the same key.
+- **At Scale:** Retries without idempotency turn transient network glitches into duplicate irreversible business actions.
+- **Interview Framing:** Describe the duplicate scenario that would hurt the business and how the idempotency key prevents it.
+
+---
+
+### Quick Decision Cheat Sheet
+
+| Situation | Consider |
+| --- | --- |
+| Work can finish later | Asynchronous processing |
+| Traffic arrives in bursts | Message queue |
+| Requests should work on any server | Stateless services |
+| Session revocation must be straightforward | Server-side sessions |
+| Frequent live, two-way updates | WebSockets |
+| Old/stale data is unacceptable | Strong consistency |
+| Read traffic outgrows the primary | Read replicas |
+| One database has reached practical limits | Sharding |
+| Large, changing feed | Cursor pagination |
+| Repeated, cacheable reads | Caching |
+| Conflicts are uncommon | Optimistic locking |
+| A workflow spans multiple services | Saga |
+| Retries might repeat a business action | Idempotency |
+| A dependency keeps failing | Circuit breaker |
+| Some tasks matter more than others | Priority queue |
+| Partial functionality remains safe | Graceful degradation |
+| One machine is no longer enough | Horizontal scaling |
+| Huge workloads can wait | Batch processing |
+| Requests consume substantial resources | Concurrency limiting |
+| Static assets delivery at low latency | CDN |
+| Regional failure tolerance | Multi-region failover (Active-Active / Active-Passive) |
+
+### 5 Key Questions Before Choosing a Technology (Interview Framework)
+
+Stop memorizing definitions; learn when to choose what across:
+1. Architecture & Communication
+2. Data & Consistency
+3. Databases, Caching & Storage
+4. Concurrency & Reliability
+5. Scaling, Performance, High Availability & Operations
+
+---
+
+## Production & Backend Engineering Checklist (102 Concepts)
+
+### Databases & Data Modeling
+1. Indexes
+2. N+1 queries
+3. Connection pooling
+4. Migrations
+5. Migration rollbacks
+6. Backups
+7. Testing a restore
+8. Transactions
+9. Race conditions
+10. Row locking
+11. Unique constraints
+12. Foreign keys
+13. Soft deletes
+14. Pagination
+15. Timezones
+
+### Caching, Resilience & Async Processing
+16. Caching
+17. Cache invalidation
+18. Load testing
+19. Cold starts
+20. Timeouts
+21. Retries with backoff
+22. Idempotency
+23. Queues
+24. Background jobs
+25. Dead letter queues
+26. Cron jobs
+27. Webhooks
+28. Webhook retries
+29. Debouncing
+30. Autoscaling
+
+### Frontend Performance & Observability
+31. CDN
+32. Image optimization
+33. Bundle size
+34. Error tracking
+35. Structured logs
+36. Uptime monitoring
+37. Alerts
+38. Health checks
+39. Error boundaries
+40. Friendly error pages
+41. Status page
+42. Rollbacks
+43. Feature flags
+44. Kill switches
+45. Circuit breakers
+46. Fallbacks
+47. Postmortems
+
+### Security & Auth
+48. Input validation
+49. SQL injection
+50. XSS
+51. CSRF
+52. CORS
+53. SSRF
+54. Password hashing
+55. Session expiry
+56. Token rotation
+57. OAuth scopes
+58. 2FA
+59. Webhook signatures
+60. Upload limits
+61. Dependency updates
+62. Least privilege
+
+### Engineering Workflow, Infra & Delivery
+63. Git branches
+64. Code review
+65. Tests
+66. CI/CD
+67. Staging
+68. Dev vs prod
+69. Preview deploys
+70. Seed data
+71. Versioning
+72. Changelogs
+73. Infra as code
+74. DNS
+75. SSL renewal
+76. Email SPF + DKIM
+
+### Billing, Compliance & Product Readiness
+77. Stripe webhooks
+78. Failed payments
+79. Refunds
+80. Proration
+81. Sales tax and VAT
+82. Invoices
+83. Usage limits
+84. Account deletion
+85. Data export
+86. Privacy policy
+87. Cookie consent
+88. Analytics
+89. Accessibility
+90. SEO basics
+
+### AI / LLM Engineering in Production
+91. Prompt injection
+92. Token costs
+93. Spend caps
+94. Context limits
+95. Model fallbacks
+96. Streaming
+97. Provider rate limits
+98. Evals
+99. Hallucination checks
+100. Embeddings
+101. Vector search
+102. Caching AI answers
 
 ---
 
