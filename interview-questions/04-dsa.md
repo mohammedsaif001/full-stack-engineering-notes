@@ -1,672 +1,587 @@
-# DSA — Patterns, Sheets & Interview Prep Guides
+# DSA — Patterns, Study Sheets & Easy-to-Hard Interview Guide
+
+> **Core principle:** Learn reusable patterns, not isolated problems. Recognizing the underlying pattern turns unfamiliar interview questions into familiar templates.
 
 ---
 
-## 1. DSA Patterns — Complete LeetCode Question List (Shubham Soni / Codersoni)
+## Table of Contents
 
-- **Array:** Two Pointer (167, 15, 11) · Sliding Window (643, 3, 76) · Prefix Sum (560, 238, 525) · Kadane's (53, 152, 918) · Binary Search (704, 33, 410)
-- **String:** Sliding Window (3, 76, 567) · Two Pointers (125, 151, 443) · Pattern Matching (28, 686, 459)
-- **Hash Map:** Frequency (1, 49, 347) · Lookup/Set (128, 217, 380)
-- **Stack:** Monotonic (739, 84, 901) · Nearest Element (496, 503, 42) · Expressions (20, 150, 224)
-- **Queue/Deque:** 933, 239, 862
-- **Linked List:** Fast-Slow (141, 142, 876) · Reversal (206, 92, 25) · Merge (21, 23, 148)
-- **Trees:** DFS (104, 112, 543) · BFS (102, 103, 199) · Path (124, 257, 1448) · BST (98, 230, 235)
-- **Recursion/Backtracking:** Subsets (78, 90, 131) · Permutations (46, 47, 60) · Combinations (77, 39, 40) · Word Search (79, 212, 489) · Divide & Conquer (148, 215, 315)
-- **Heap:** Top K (215, 347, 973) · Greedy+Heap (621, 767, 253) · K-way Merge (23, 378, 632)
-- **Graphs:** BFS/DFS (200, 133, 695) · Cycle Detection (207, 684, 802) · Topological Sort (207, 210, 269) · Shortest Path (743, 787, 1334) · Union Find (547, 684, 1319)
-- **Trie:** 208, 212, 421
-- **DP:** 1D (70, 198, 322) · 2D/Grid (62, 64, 72) · Knapsack (416, 494, 474) · Sequence (300, 1143, 516) · Interval (312, 1039, 375) · Bitmask (847, 526, 1986)
-- **Greedy:** Interval (56, 435, 452) · Jump Game (55, 45, 1306) · Scheduling (621, 1353, 630)
-- **Bit Manipulation:** 136, 191, 338, 268, 371
-- **Range Structures:** Segment Tree (307, 315, 493) · Fenwick (307, 308, 327)
-
----
-
-## 2. DSA Patterns Cheat Sheet (Google Sheet)
-
-- **Two Pointers:** Pair with Target Sum (LC 167) · Rearrange 0s and 1s (GFG) · Remove Duplicates (LC 83/26/80) · Squaring a Sorted Array (LC 977) · Triplet Sum to Zero (LC 15) · Triplet Sum Close to Target (LC 16) · Triplets with Smaller Sum (GFG) · Subarray Product < K (LC 713) · Dutch National Flag (LC 75) · Challenges: 4Sum (LC 18), Backspace String Compare (LC 844), Minimum Window Sort (LC 581)
-- **Fast & Slow Pointers:** LinkedList Cycle (LC 141) · Start of Cycle (LC 142) · Happy Number (LC 202) · Find Duplicate Number (LC 287) · Middle of LinkedList (LC 876) · Challenges: Palindrome LinkedList (LC 234), Reorder List (LC 143), Circular Array Loop (LC 457)
-- **Sliding Window:** Max Sum Subarray of Size K (GFG) · Smallest Subarray with Sum (LC 209) · Longest Substring with K Distinct (GFG) · Fruits into Baskets (LC 904) · No-repeat Substring (LC 3) · Longest Repeating Char Replacement (LC 424) · Max Consecutive Ones III (LC 1004) · Minimum Window Substring (LC 76) · Challenges: Permutation in String (LC 567), Find All Anagrams (LC 438), Substring with Concatenation (LC 30)
-- **Kadane:** Maximum Subarray (LC 53) · Minimum Subarray Sum (GFG) · Maximum Product Subarray (LC 152) · Max Subarray Sum with One Deletion (LC 1186) · Max Absolute Sum (LC 1749) · Max Circular Subarray (LC 918)
-- **Prefix Sum:** Subarray Sum Equals K (LC 560) · Find Pivot Index (LC 724) · Subarray Sums Divisible by K (LC 974) · Contiguous Array (LC 525) · Challenges: Shortest Subarray with Sum ≥ K (LC 862), Count of Range Sum (LC 327)
-- **Merge Intervals:** Merge Intervals (LC 56) · Insert Interval (LC 57) · Interval List Intersections (LC 986) · Overlapping Intervals (GFG) · Challenges: Minimum Meeting Rooms (GFG), Maximum CPU Load (GFG), Employee Free Time
-- **In-place LinkedList Reversal:** Reverse LinkedList (LC 206) · Reverse Sub-list (LC 92) · Swap Nodes in Pairs (LC 24) · Reverse K-Group (LC 25) · Challenges: Reverse Even Length Groups (LC 2074), Rotate List (LC 61)
-- **Stack:** Remove Adjacent Duplicates (LC 1047) · Valid Parentheses (LC 20) · Reverse a String · Next Greater Element II (LC 503) · Daily Temperatures (LC 739) · Remove Nodes From Linked List (LC 2487) · Remove Adjacent Duplicates II (LC 1209) · Simplify Path (LC 71) · Remove K Digits (LC 402)
-- **Hash Maps:** First Unique Character (LC 387) · Max Number of Balloons (LC 1189) · Longest Palindrome (LC 409) · Ransom Note (LC 383)
-- **Binary Search:** Binary Search (LC 704) · Ceiling (GFG) · First & Last Position (LC 34) · Count Occurrences (GFG) · Infinite Sorted Array (GFG) · Peak Index in Mountain (LC 852) · Find Peak Element (LC 162) · Min in Rotated Array (LC 153) · Rotation Count (GFG) · Search in Rotated Array (LC 33) · Koko Eating Bananas (LC 875) · Min Days for m Bouquets (LC 1482) · Aggressive Cows (GFG) · H-Index II (LC 275) · Max Candies to K Children (LC 2226) · Ship Packages in D Days (LC 1011) · Book Allocation (GFG) · Split Array Largest Sum (LC 410) · Search 2D Matrix I/II (LC 74/240) · Kth Smallest in Sorted Matrix (LC 378) · Kth Smallest in Multiplication Table (LC 668) · Median of Two Sorted Arrays (LC 4)
-- **Heap:** Kth Smallest (GFG) · Kth Largest (LC 215) · Top K Frequent Elements (LC 347) · Top K Frequent Words (LC 692) · K Closest Points (LC 973) · Find K Closest Elements (LC 658) · K Weakest Rows (LC 1337) · Merge K Sorted Arrays (GFG) · Kth Smallest in Sorted Matrix (LC 378) · Last Stone Weight (LC 1046) · Task Scheduler (LC 621) · Reorganize String (LC 767) · Min Refueling Stops (LC 871) · IPO (LC 502) · Course Schedule III (LC 630) · Find Median from Data Stream (LC 295) · Sliding Window Median (LC 480)
-- **Recursion & Backtracking:** Fibonacci (LC 509) · Palindrome String (GFG) · Array Sorted? (GFG) · Sum of Digits (GFG) · Remove Char Occurrences (GFG) · Generate Parentheses (LC 22) · Letter Combinations (LC 17) · Permutations (LC 46) · Combination Sum (LC 39) · Palindrome Partitioning (LC 131)
-- **Trees:** Inorder/Preorder/Postorder (LC 94/144/145) · Level Order I/II (LC 102/107) · Zigzag (LC 103) · Invert Tree (LC 226) · Symmetric (LC 101) · Same Tree (LC 100) · Subtree of Another Tree (LC 572) · Flip Equivalent (LC 951) · LCA of Binary Tree (LC 236) · Search BST (LC 700) · LCA of BST (LC 235) · LCA of Deepest Leaves (LC 1123) · Two Sum IV (LC 653) · Kth Smallest in BST (LC 230) · Min/Max Depth (LC 111/104) · Balanced (LC 110) · Diameter (LC 543) · Completeness (LC 958) · Validate BST (LC 98) · Recover BST (LC 99) · Path Sum I/II (LC 112/113) · Sum Root to Leaf (LC 129) · Max Path Sum (LC 124) · Build from Pre+In / Post+In (LC 105/106) · Sorted Array to BST (LC 108)
-- **Graphs:** Adjacency List (GFG) · DFS/BFS (GFG) · Number of Islands (LC 200) · Number of Provinces (LC 547) · Rotting Oranges (LC 994) · Cycle in Undirected/Directed (GFG) · Topological Sort (GFG) · Bipartite (LC 785) · Surrounded Regions (LC 130) · Shortest Path Unit Weights (GFG) · Dijkstra (GFG) · Network Delay (LC 743) · Path with Min Effort (LC 1631) · Swim in Rising Water (LC 778) · Bellman-Ford (GFG) · Cheapest Flights K Stops (LC 787) · Prim MST (GFG) · Word Ladder (LC 127)
-- **DP (episodes):** Fibonacci · Climbing Stairs (LC 70) · House Robber (LC 198) · 0/1 Knapsack (memo + tabulation, GFG) · Subset Sum (GFG) · Target Sum (GFG) · LIS (LC 300) · LCS (LC 1143) · Unique Paths (LC 62) · Buy/Sell Stock I–IV (LC 121/122/123/188) · Min Cost to Cut a Stick (LC 1547)
-- **Greedy:** Lemonade Change (LC 860) · Jump Game (LC 55) · Assign Cookies (LC 455) · Fractional Knapsack (GFG)
+- [PRIME Big Tech Interview Prep Framework](#prime-big-tech-interview-prep-framework)
+- [Quick Reference: 19 Essential DSA Patterns](#quick-reference-19-essential-dsa-patterns)
+- [🟢 Level 1: Easy — Fundamentals](#-level-1-easy--fundamentals)
+  - [1. Arrays & Strings (Fundamentals & Pattern Matching)](#1-arrays--strings-fundamentals--pattern-matching)
+  - [2. Hashing (Hash Maps & Hash Sets) — Pattern 6](#2-hashing-hash-maps--hash-sets--pattern-6)
+  - [3. Two Pointers — Pattern 2](#3-two-pointers--pattern-2)
+  - [4. Sliding Window — Pattern 1](#4-sliding-window--pattern-1)
+  - [5. Stack, Monotonic Stack & Queue / Deque — Pattern 7](#5-stack-monotonic-stack--queue--deque--pattern-7)
+  - [6. Linked List Patterns (In-Place Reversal & Merge) — Pattern 14](#6-linked-list-patterns-in-place-reversal--merge--pattern-14)
+  - [7. Fast & Slow Pointers — Pattern 3](#7-fast--slow-pointers--pattern-3)
+  - [8. Basic Recursion & Divide and Conquer](#8-basic-recursion--divide-and-conquer)
+- [🟡 Level 2: Medium — Applied & Trade-offs](#-level-2-medium--applied--trade-offs)
+  - [9. Binary Search — Pattern 4](#9-binary-search--pattern-4)
+  - [10. Kadane's Algorithm](#10-kadanes-algorithm)
+  - [11. Prefix Sum — Pattern 5](#11-prefix-sum--pattern-5)
+  - [12. Merge Intervals — Pattern 13](#12-merge-intervals--pattern-13)
+  - [13. Greedy — Pattern 12](#13-greedy--pattern-12)
+  - [14. Heap / Priority Queue — Pattern 11](#14-heap--priority-queue--pattern-11)
+  - [15. Trees (DFS, BFS, Paths & BST)](#15-trees-dfs-bfs-paths--bst)
+  - [16. Backtracking — Pattern 10](#16-backtracking--pattern-10)
+- [🔴 Level 3: Hard — System Design, Scale & Production](#-level-3-hard--system-design-scale--production)
+  - [17. BFS (Breadth-First Search) — Pattern 8](#17-bfs-breadth-first-search--pattern-8)
+  - [18. DFS (Depth-First Search) — Pattern 9](#18-dfs-depth-first-search--pattern-9)
+  - [19. Graph Patterns & Shortest Paths — Pattern 16](#19-graph-patterns--shortest-paths--pattern-16)
+  - [20. Topological Sort — Pattern 17](#20-topological-sort--pattern-17)
+  - [21. Union Find (Disjoint Set Union) — Pattern 18](#21-union-find-disjoint-set-union--pattern-18)
+  - [22. Dynamic Programming — Pattern 15](#22-dynamic-programming--pattern-15)
+  - [23. Trie (Prefix Tree) — Pattern 19](#23-trie-prefix-tree--pattern-19)
+  - [24. Bit Manipulation](#24-bit-manipulation)
+  - [25. Range Structures: Segment Tree & Fenwick Tree (BIT)](#25-range-structures-segment-tree--fenwick-tree-bit)
 
 ---
 
-## 3. PRIME Big Tech Interview Prep Guide (Notion)
-- **P — Patterns:** start with Blind 75 (https://neetcode.io/practice), Grind 75 (https://www.techinterviewhandbook.org/grind75), LeetCode Top Interview 150 (https://leetcode.com/studyplan/top-interview-150/), NeetCode 150/250 (https://neetcode.io/). Topics: arrays & hashing, sliding window, two pointers, trees/DFS/BFS, binary search, DP, graphs.
-- **R — Resources:** Tech Interview Handbook (https://www.techinterviewhandbook.org/), Coding Interview University (https://github.com/jwasham/coding-interview-university), System Design Primer (https://github.com/donnemartin/system-design-primer), Cracking the Coding Interview; practice on LeetCode.
-- **I — Real interview questions by company:** Glassdoor ("Google Software Engineer Intern Interview"), Reddit r/cscareerquestions ("How I passed Meta interview"), r/leetcode, Team Blind.
-- **M — Mock interviews (say answers out loud):** CScareers.dev Discord, NeetCode Discord, Product Haven, Pramp (live 1:1), Exponent.
-- **E — Experience matching (behavioral):** 30 most common behavioral questions (Tech Interview Handbook), STAR and CARL formats, use Claude/ChatGPT to extract skills from job descriptions into a "skill map".
+## PRIME Big Tech Interview Prep Framework
+
+- **P — Patterns:** Start with curated problem sets (Blind 75, Grind 75, LeetCode Top Interview 150, NeetCode 150/250) focusing on arrays & hashing, sliding window, two pointers, trees (DFS/BFS), binary search, DP, and graphs.
+- **R — Resources:** Use structured references such as Tech Interview Handbook, Coding Interview University, System Design Primer, and *Cracking the Coding Interview*, paired with hands-on LeetCode practice.
+- **I — Real Interview Questions by Company:** Research recent company-specific questions and interview loops on Glassdoor, Reddit (`r/cscareerquestions`, `r/leetcode`), and Team Blind.
+- **M — Mock Interviews (Say Answers Out Loud):** Practice thinking aloud under time pressure via peer mock platforms (Pramp, Exponent, CScareers.dev Discord, NeetCode Discord, Product Haven).
+- **E — Experience Matching (Behavioral):** Prepare the 30 most common behavioral questions using **STAR** (Situation, Task, Action, Result) and **CARL** (Context, Action, Result, Learning) formats, and map your resume skills directly to job descriptions.
 
 ---
-
----
-
-# DSA Patterns You Must Know for Coding Interviews
-
-> Core principle: Learn patterns, not just isolated problems.
 
 ## Quick Reference: 19 Essential DSA Patterns
 
-1. **Sliding Window** — Subarray / substring problems, fixed or variable size window.
-2. **Two Pointers** — Sorted arrays, pairs, partitioning.
-3. **Fast & Slow Pointers** — Linked list cycle, middle element.
-4. **Binary Search** — Sorted arrays, search space reduction.
-5. **Prefix Sum** — Range queries, subarray sums.
-6. **Hashing** — Frequency count, lookup, duplicates.
-7. **Stack / Monotonic Stack** — Next greater/smaller, balanced brackets.
-8. **BFS (Breadth-First Search)** — Shortest path, level order, grid problems.
-9. **DFS (Depth-First Search)** — Tree/graph traversal, backtracking.
-10. **Backtracking** — Permutations, combinations, puzzles.
-11. **Heap / Priority Queue** — Kth largest/smallest, top K, scheduling.
-12. **Greedy** — Optimal choice, interval, activity selection.
-13. **Intervals** — Merge intervals, non-overlapping.
-14. **Linked List Patterns** — Reversal, cycle, merge, remove Nth.
-15. **Dynamic Programming** — Optimal substructure, overlapping subproblems.
-16. **Graph Patterns** — Adjacency list, shortest path, connected components.
-17. **Topological Sort** — DAG, task scheduling, course order.
-18. **Union Find** — Disjoint sets, connectivity, cycle detection.
-19. **Trie** — Prefix search, auto-complete, word dictionary.
+| # | Pattern | Core Signal / Use Case | Difficulty Tier |
+| :- | :--- | :--- | :--- |
+| 1 | **Sliding Window** | Contiguous subarray / substring, fixed or variable window | 🟢 Level 1 |
+| 2 | **Two Pointers** | Sorted arrays, pair sums, in-place partitioning | 🟢 Level 1 |
+| 3 | **Fast & Slow Pointers** | Linked list cycle detection, middle element, palindrome list | 🟢 Level 1 |
+| 4 | **Binary Search** | Sorted arrays, rotated arrays, monotonic search space | 🟡 Level 2 |
+| 5 | **Prefix Sum** | Range sum queries, subarray sum equals `K` | 🟡 Level 2 |
+| 6 | **Hashing** | Frequency counts, `O(1)` lookup, duplicate detection | 🟢 Level 1 |
+| 7 | **Stack / Monotonic Stack** | Next greater/smaller element, balanced brackets, expressions | 🟢 Level 1 |
+| 8 | **BFS (Breadth-First Search)** | Shortest path (unweighted), level-order traversal, grid spread | 🔴 Level 3 |
+| 9 | **DFS (Depth-First Search)** | Exhaustive path exploration, connected components, cycle check | 🔴 Level 3 |
+| 10 | **Backtracking** | Permutations, combinations, subsets, constraint puzzles | 🟡 Level 2 |
+| 11 | **Heap / Priority Queue** | Kth largest/smallest, Top K, K-way merge, scheduling | 🟡 Level 2 |
+| 12 | **Greedy** | Locally optimal choice, jump games, activity selection | 🟡 Level 2 |
+| 13 | **Intervals** | Merge overlapping intervals, meeting rooms, intersections | 🟡 Level 2 |
+| 14 | **Linked List Patterns** | In-place reversal, K-group reversal, merging sorted lists | 🟢 Level 1 |
+| 15 | **Dynamic Programming** | Optimal substructure + overlapping subproblems (1D, 2D, Knapsack) | 🔴 Level 3 |
+| 16 | **Graph Patterns** | Adjacency list/matrix, Dijkstra, Bellman-Ford, MST | 🔴 Level 3 |
+| 17 | **Topological Sort** | DAG ordering, course prerequisites, task dependencies | 🔴 Level 3 |
+| 18 | **Union Find** | Dynamic connectivity, disjoint sets, undirected cycle detection | 🔴 Level 3 |
+| 19 | **Trie** | Prefix search, autocomplete, word dictionary, bit-trie XOR | 🔴 Level 3 |
 
 ---
 
-## Pattern 1: Sliding Window
+## 🟢 Level 1: Easy — Fundamentals
 
-*A smart way to solve problems on subarrays and substrings efficiently.*
+### 1. Arrays & Strings (Fundamentals & Pattern Matching)
 
-### What Is It?
-The sliding window technique uses two pointers (`start` / `left` and `end` / `right`) to maintain a contiguous window (subarray or substring) and solve problems in linear time instead of checking all possible subarrays.
+- **Simple explanation:** Arrays store elements in contiguous memory for `O(1)` random access, while strings are character arrays where pattern matching, palindrome checks, and in-place compression appear frequently.
+- **Key details / Trade-offs:**
+  - **When to use:** Traversal, in-place swaps, string compression, and substring pattern matching (KMP / Rabin-Karp / Z-algorithm for `O(n + m)` matching vs `O(n * m)` naive).
+  - **Complexity:** `O(n)` single-pass traversal; `O(n + m)` for KMP string matching; `O(1)` extra space for in-place array/string ops (note strings are immutable in Java/Python, requiring `O(n)` builder space).
+  - **Practice Problems (LC / GFG):**
+    - *String Two Pointers:* Valid Palindrome (LC 125), Reverse Words in a String (LC 151), String Compression (LC 443).
+    - *Pattern Matching:* Find Index of First Occurrence (LC 28), Repeated String Match (LC 686), Repeated Substring Pattern (LC 459).
+- **Interview tip:** Clarify whether strings are ASCII or Unicode and whether in-place modification is expected (since strings are immutable in Java/Python).
 
-### When to Use
-- When you need a contiguous subarray or substring.
-- When the problem involves a sum, count, max/min, or any condition on a window.
-- When brute force leads to an `O(n^2)` solution and a better `O(n)` approach exists.
+---
 
-### Example Problem
-Find the maximum sum of a subarray of size `k = 3`.
-- **Array:** `[2, 3, 5, 1, 8, 4, 6]`
-- **Walkthrough** (sliding the window instead of recomputing from scratch):
-  1. Window `[2, 3, 5]` -> Sum = `10`
-  2. Window `[3, 5, 1]` -> Sum = `9`
-  3. Window `[5, 1, 8]` -> Sum = `14` (current max)
-  4. Window `[1, 8, 4]` -> Sum = `13`
-  5. Window `[8, 4, 6]` -> Sum = `18` (max)
+### 2. Hashing (Hash Maps & Hash Sets) — Pattern 6
 
-### Template / Pseudocode
-```java
-int left = 0, result = 0;
-for (int right = 0; right < n; right++) {
-    // Expand window (add current element)
-    update(window, nums[right]);
+- **Simple explanation:** Hashing maps keys to array indices via a hash function, giving `O(1)` average-case lookups, insertions, and frequency counting to eliminate nested `O(n^2)` loops.
+- **Key details / Trade-offs:**
+  - **When to use:** Checking duplicates, counting character/element frequencies, grouping anagrams, or finding complements (`target - num`).
+  - **Trade-offs:** `O(n)` time at the cost of `O(n)` space; worst-case `O(n)` lookup on hash collisions (rare with good hash functions). Sorting is an `O(n log n)` / `O(1)`-space alternative when memory is tight.
+  - **Practice Problems (LC / GFG):**
+    - *Frequency:* Two Sum (LC 1), Group Anagrams (LC 49), Top K Frequent Elements (LC 347), First Unique Character (LC 387), Max Number of Balloons (LC 1189), Longest Palindrome (LC 409), Ransom Note (LC 383).
+    - *Lookup / Set:* Longest Consecutive Sequence (LC 128), Contains Duplicate (LC 217), Insert Delete GetRandom `O(1)` (LC 380).
+- **Interview tip:** Always state that hash table operations are `O(1)` *amortized / average*, and mention `O(n)` space as the trade-off for avoiding `O(n log n)` sorting.
 
-    while (conditionNotMet) {
-        // Shrink window (remove left element)
-        update(window, nums[left]);
-        left++;
+---
+
+### 3. Two Pointers — Pattern 2
+
+- **Simple explanation:** Two Pointers uses two indices moving toward each other or in the same direction to process pairs, partitions, or duplicates in a single `O(n)` pass with `O(1)` space.
+- **Key details / Trade-offs:**
+  - **When to use:** Sorted arrays/strings, pair/triplet sum problems, in-place deduplication, or 3-way partitioning (Dutch National Flag).
+  - **Complexity:** `O(n)` time (or `O(n^2)` for 3Sum after `O(n log n)` sort), `O(1)` auxiliary space.
+  - **Template:**
+    ```java
+    int left = 0, right = n - 1;
+    while (left < right) {
+        int sum = arr[left] + arr[right];
+        if (sum == target) return new int[]{left, right};
+        else if (sum < target) left++;
+        else right--;
     }
-
-    // Update result (if needed)
-    result = Math.max(result, ...);
-}
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(n)` (each element is visited at most twice)
-- **Space Complexity:** `O(1)` (only a few variables)
-
-### Common Interview Problems
-- **Q1.** Maximum Sum Subarray of Size K
-- **Q2.** Longest Substring with K Unique Characters
-- **Q3.** Smallest Subarray with Given Sum
-- **Q4.** Count Subarrays with Sum = K
+    return new int[]{-1, -1};
+    ```
+  - **Common Interview Problems (Q5–Q9):**
+    - **Q5.** Two Sum II — Sorted Array (LC 167)
+    - **Q6.** Remove Duplicates from Sorted Array (LC 26 / 80 / 83)
+    - **Q7.** 3Sum / 3Sum Closest (LC 15 / 16)
+    - **Q8.** Container With Most Water (LC 11)
+    - **Q9.** Valid Palindrome (LC 125)
+  - **Additional Practice (LC / GFG):** Rearrange 0s and 1s (GFG), Squaring a Sorted Array (LC 977), Triplets with Smaller Sum (GFG), Subarray Product Less Than K (LC 713), Sort Colors / Dutch National Flag (LC 75), 4Sum (LC 18), Backspace String Compare (LC 844), Shortest Unsorted Continuous Subarray (LC 581).
+- **Interview tip:** Explain *why* moving a pointer is safe (e.g., in a sorted array, `left++` strictly increases the sum and `right--` strictly decreases it, so no valid pair is skipped).
 
 ---
 
-## Pattern 2: Two Pointers
+### 4. Sliding Window — Pattern 1
 
-*Use two pointers to solve problems in a single pass instead of nested loops.*
-
-### What Is It?
-The two pointers technique uses two indices/pointers to traverse a data structure (like an array or string) from different positions—usually from the start (`left`) and end (`right`), or two different points—to solve a problem efficiently.
-
-### When to Use
-- When the array or string is sorted (or can be sorted).
-- When you need to find pairs, sums, or satisfy a specific condition.
-- When you want to avoid extra space and nested loops.
-
-### Example Problem
-Find two numbers in a sorted array whose sum equals the target.
-- **Array:** `[1, 2, 4, 5, 7, 8, 10]`, **Target:** `9`
-- **Step-by-step:**
-  1. Set two pointers: `left = 0` (start), `right = n - 1` (end).
-  2. Calculate `sum = arr[left] + arr[right]`.
-  3. If `sum == target`, return the pair.
-  4. If `sum < target`, move `left++`.
-  5. If `sum > target`, move `right--`.
-  6. Repeat while `left < right`.
-
-### Template / Pseudocode
-```java
-int left = 0, right = n - 1;
-while (left < right) {
-    int sum = arr[left] + arr[right];
-    if (sum == target) {
-        return new int[]{left, right};
-    } else if (sum < target) {
-        left++;
-    } else {
-        right--;
+- **Simple explanation:** Sliding Window maintains a contiguous subarray or substring between `left` and `right` pointers, updating state incrementally in `O(n)` instead of recomputing from scratch in `O(n^2)`.
+- **Key details / Trade-offs:**
+  - **When to use:** Contiguous subarray/substring problems asking for max/min length, sum, or count satisfying a condition (fixed size `k` or variable size).
+  - **Complexity:** `O(n)` time (each element enters and leaves the window at most once), `O(1)` or `O(k)` space (for a frequency map).
+  - **Template:**
+    ```java
+    int left = 0, result = 0;
+    for (int right = 0; right < n; right++) {
+        // Expand window with nums[right]
+        update(window, nums[right]);
+        while (conditionNotMet) {
+            // Shrink window from left
+            update(window, nums[left]);
+            left++;
+        }
+        result = Math.max(result, right - left + 1);
     }
-}
-return new int[]{-1, -1}; // if not found
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(n)` (single pass)
-- **Space Complexity:** `O(1)` (no extra space used)
-
-### Common Interview Problems
-- **Q5.** Two Sum (Sorted Array)
-- **Q6.** Remove Duplicates from Sorted Array
-- **Q7.** 3Sum / 3Sum Closest
-- **Q8.** Container With Most Water
-- **Q9.** Valid Palindrome (using two pointers)
+    ```
+  - **Common Interview Problems (Q1–Q4):**
+    - **Q1.** Maximum Sum Subarray of Size K (GFG)
+    - **Q2.** Longest Substring with K Unique Characters (GFG)
+    - **Q3.** Smallest Subarray with Given Sum (LC 209)
+    - **Q4.** Count Subarrays with Sum = K *(note: use Prefix Sum + HashMap if negatives exist)*
+  - **Additional Practice (LC / GFG):** Maximum Average Subarray I (LC 643), Longest Substring Without Repeating Characters (LC 3), Minimum Window Substring (LC 76), Fruits into Baskets (LC 904), Longest Repeating Character Replacement (LC 424), Max Consecutive Ones III (LC 1004), Permutation in String (LC 567), Find All Anagrams in a String (LC 438), Substring with Concatenation of All Words (LC 30).
+- **Interview tip:** Sliding Window requires monotonicity when shrinking—if the array contains negative numbers, standard Sliding Window breaks for sum targets and you must switch to Prefix Sum + HashMap (or Monotonic Deque).
 
 ---
 
-## Pattern 3: Fast & Slow Pointers
+### 5. Stack, Monotonic Stack & Queue / Deque — Pattern 7
 
-*Use two pointers moving at different speeds to solve problems with linked lists, cycles, or middle elements.*
-
-### What Is It?
-The fast & slow pointer technique uses two pointers that move at different speeds (one moves faster than the other) to detect cycles, find the middle element, or solve linked list problems efficiently.
-
-### When to Use
-- To detect a cycle in a linked list (e.g., Floyd's Cycle Detection).
-- To find the middle element of a linked list.
-- To solve problems related to palindromes or two-pass traversal with minimal space.
-
-### Example Problems
-- Detect cycle in a linked list (Floyd's algorithm).
-- Find middle of a linked list.
-- Check if a linked list is a palindrome.
-
-### Step-by-Step (Cycle Detection)
-1. Initialize `slow = head`, `fast = head`.
-2. Move `slow` by 1 step and `fast` by 2 steps.
-3. If they meet (`slow == fast`), there is a cycle.
-4. If `fast` reaches `null`, there is no cycle.
-
-### Template / Pseudocode
-```python
-# Detect cycle in linked list (Floyd's Algorithm)
-slow = head
-fast = head
-while fast is not None and fast.next is not None:
-    slow = slow.next          # 1 step
-    fast = fast.next.next     # 2 steps
-    if slow == fast:          # cycle exists
-        return True
-return False                  # no cycle
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(n)` (traverse the list once)
-- **Space Complexity:** `O(1)` (only a few pointers)
-
-### Common Interview Problems
-- **Q10.** Detect Cycle in Linked List (Floyd's Algorithm)
-- **Q11.** Find Middle of Linked List
-- **Q12.** Check Palindrome in Linked List
-- **Q13.** Find the Starting Point of the Cycle
-- **Q14.** Remove Nth Node from End (variant)
+- **Simple explanation:** A Stack (LIFO) tracks nested state like brackets and expressions, while a Monotonic Stack/Deque keeps elements in sorted order to find the next greater/smaller element or sliding window max in `O(n)`.
+- **Key details / Trade-offs:**
+  - **When to use:** Validating parentheses, evaluating Reverse Polish Notation / calculators, Next Greater/Smaller Element, histogram area, and sliding window maximum (Deque).
+  - **Complexity:** `O(n)` time (each element is pushed and popped at most once), `O(n)` space.
+  - **Practice Problems (LC / GFG):**
+    - *Expressions & Cleanup:* Valid Parentheses (LC 20), Evaluate RPN (LC 150), Basic Calculator (LC 224), Remove All Adjacent Duplicates (LC 1047 / 1209), Simplify Path (LC 71), Remove K Digits (LC 402), Reverse a String (GFG), Remove Nodes From Linked List (LC 2487).
+    - *Monotonic Stack:* Daily Temperatures (LC 739), Largest Rectangle in Histogram (LC 84), Online Stock Span (LC 901), Next Greater Element I & II (LC 496, 503), Trapping Rain Water (LC 42).
+    - *Queue / Deque:* Number of Recent Calls (LC 933), Sliding Window Maximum (LC 239), Shortest Subarray with Sum ≥ K (LC 862).
+- **Interview tip:** When you see "next greater/smaller element" or "nearest boundary to the left/right," immediately think Monotonic Stack and store *indices* (not values) so you can compute distances/widths.
 
 ---
 
-## Pattern 4: Binary Search
+### 6. Linked List Patterns (In-Place Reversal & Merge) — Pattern 14
 
-*Find the target in a sorted array by repeatedly dividing the search space in half.*
+- **Simple explanation:** Linked List problems test pointer manipulation without extra memory—most reduce to dummy head nodes, in-place pointer reversal (`prev`, `curr`, `next`), or merging sorted lists.
+- **Key details / Trade-offs:**
+  - **When to use:** Reversing a full list or sublist, reversing in K-groups, merging sorted lists, rotating lists.
+  - **Complexity:** `O(n)` time (or `O(n log k)` for merging `k` lists), `O(1)` extra space for in-place operations.
+  - **Practice Problems (LC / GFG):**
+    - *Reversal:* Reverse Linked List (LC 206), Reverse Linked List II (LC 92), Swap Nodes in Pairs (LC 24), Reverse Nodes in k-Group (LC 25), Reverse Nodes in Even Length Groups (LC 2074), Rotate List (LC 61).
+    - *Merge / Sort:* Merge Two Sorted Lists (LC 21), Merge k Sorted Lists (LC 23), Sort List (LC 148).
+- **Interview tip:** Always use a `dummy` node pointing to `head` whenever the head itself might change (deletions, merges, reversals)—it eliminates edge-case null checks.
 
-### What Is It?
-Binary search is an efficient searching algorithm used on a sorted array. It compares the middle element with the target and eliminates half of the search space in each step.
+---
 
-### When to Use
-- When the data is sorted (ascending or descending).
-- When you need to find an element's index quickly.
-- When the array is large and linear search would be too slow.
+### 7. Fast & Slow Pointers — Pattern 3
 
-### Example Problem
-Find the index of `7` in a sorted array.
-- **Array:** `[1, 3, 5, 7, 9, 11, 13]`, **Target:** `7`
-- **Answer:** Index = `3` (0-based indexing, `arr[3] = 7`).
+- **Simple explanation:** Fast & Slow Pointers (Floyd's Tortoise and Hare) advance two pointers at different speeds (`1` step vs `2` steps) to detect cycles or find midpoints in `O(n)` time and `O(1)` space.
+- **Key details / Trade-offs:**
+  - **When to use:** Cycle detection in linked lists or number sequences, finding the cycle entry point, finding the middle node, or checking linked-list palindromes.
+  - **Complexity:** `O(n)` time, `O(1)` space.
+  - **Template (Floyd's Cycle Detection):**
+    ```python
+    slow = fast = head
+    while fast is not None and fast.next is not None:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            return True
+    return False
+    ```
+  - **Common Interview Problems (Q10–Q14):**
+    - **Q10.** Linked List Cycle — Floyd's Algorithm (LC 141)
+    - **Q11.** Middle of the Linked List (LC 876)
+    - **Q12.** Palindrome Linked List (LC 234)
+    - **Q13.** Linked List Cycle II — Start of Cycle (LC 142)
+    - **Q14.** Remove Nth Node From End of List (LC 19 — fixed-gap two pointers)
+  - **Additional Practice (LC / GFG):** Happy Number (LC 202), Find the Duplicate Number (LC 287), Reorder List (LC 143), Circular Array Loop (LC 457).
+- **Interview tip:** For LC 142 (Start of Cycle), be ready to explain *why* resetting one pointer to `head` and moving both at speed `1` meets at the cycle entrance (`distance(head, entry) == distance(meeting, entry) mod cycle_len`).
 
-### Step-by-Step (Iterative)
-1. Set `left = 0`, `right = n - 1`.
-2. Find `mid = left + (right - left) / 2` (avoiding integer overflow).
-3. Compare `arr[mid]` with `target`:
-   - If equal -> return `mid`.
-   - If `target < arr[mid]` -> `right = mid - 1`.
-   - If `target > arr[mid]` -> `left = mid + 1`.
-4. Repeat until `left > right` (not found).
+---
 
-### Template / Pseudocode
-```java
-int binarySearch(int[] arr, int target) {
-    int left = 0, right = arr.length - 1;
-    while (left <= right) {
-        int mid = left + (right - left) / 2; // avoids overflow
-        if (arr[mid] == target) {
-            return mid;
-        } else if (arr[mid] < target) {
-            left = mid + 1;
-        } else {
-            right = mid - 1;
+### 8. Basic Recursion & Divide and Conquer
+
+- **Simple explanation:** Recursion solves a problem by breaking it into smaller self-similar subproblems down to a base case; Divide and Conquer splits the input into independent halves and combines their results.
+- **Key details / Trade-offs:**
+  - **When to use:** Tree/list recursive definitions, Quickselect/Mergesort, inversion counting, or foundational string/array recursion.
+  - **Trade-offs:** Clean code vs `O(depth)` call-stack space (risk of stack overflow on deep inputs without tail-call optimization or iterative conversion).
+  - **Practice Problems (LC / GFG):**
+    - *Basic Recursion:* Fibonacci Number (LC 509), Palindrome String (GFG), Check if Array is Sorted (GFG), Sum of Digits (GFG), Remove Character Occurrences (GFG).
+    - *Divide & Conquer:* Sort List / Merge Sort (LC 148), Kth Largest Element / Quickselect (LC 215), Count of Smaller Numbers After Self (LC 315).
+- **Interview tip:** Always state your **base case** first when writing recursive code, then clearly define the recurrence relation and stack-space complexity.
+
+---
+
+## 🟡 Level 2: Medium — Applied & Trade-offs
+
+### 9. Binary Search — Pattern 4
+
+- **Simple explanation:** Binary Search halves a monotonic search space at each step, achieving `O(log n)` lookup on sorted arrays—or `O(n log(max - min))` when binary searching on an answer space.
+- **Key details / Trade-offs:**
+  - **When to use:** Sorted/rotated arrays, finding first/last occurrence, peak elements, 2D sorted matrices, and "minimize the maximum / maximize the minimum" problems (Binary Search on Answer).
+  - **Complexity:** `O(log n)` time for index search (`O(n log R)` for Binary Search on Answer), `O(1)` space.
+  - **Template:**
+    ```java
+    int binarySearch(int[] arr, int target) {
+        int left = 0, right = arr.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2; // avoids overflow
+            if (arr[mid] == target) return mid;
+            else if (arr[mid] < target) left = mid + 1;
+            else right = mid - 1;
+        }
+        return -1;
+    }
+    ```
+  - **Common Interview Problems (Q15–Q19):**
+    - **Q15.** Find First and Last Position of Element (LC 34)
+    - **Q16.** Find Minimum / Maximum in Sorted or Rotated Array (LC 153)
+    - **Q17.** Search in Rotated Sorted Array (LC 33)
+    - **Q18.** Find Peak Element (LC 162 / 852)
+    - **Q19.** Sqrt(x) using Binary Search (LC 69)
+  - **Additional Practice (LC / GFG):** Binary Search (LC 704), Ceiling in Sorted Array (GFG), Count Occurrences (GFG), Infinite Sorted Array (GFG), Rotation Count (GFG), Koko Eating Bananas (LC 875), Min Days to Make m Bouquets (LC 1482), Aggressive Cows (GFG), H-Index II (LC 275), Max Candies Allocated to K Children (LC 2226), Capacity To Ship Packages Within D Days (LC 1011), Book Allocation (GFG), Split Array Largest Sum (LC 410), Search a 2D Matrix I & II (LC 74, 240), Kth Smallest Element in Sorted Matrix (LC 378), Kth Smallest in Multiplication Table (LC 668), Median of Two Sorted Arrays (LC 4).
+- **Interview tip:** Use `mid = left + (right - left) / 2` to prevent integer overflow, and explicitly verify your loop invariant (`left <= right` vs `left < right`) so you never hit an infinite loop.
+
+---
+
+### 10. Kadane's Algorithm
+
+- **Simple explanation:** Kadane's Algorithm scans an array once, deciding at each index whether to extend the current subarray or start fresh, finding the maximum (or minimum) contiguous subarray sum in `O(n)` time and `O(1)` space.
+- **Key details / Trade-offs:**
+  - **When to use:** Maximum/minimum contiguous subarray sum, maximum circular subarray sum (`max(normal_max, total_sum - normal_min)`), or max product subarray (tracking both `curMax` and `curMin` due to negative numbers).
+  - **Complexity:** `O(n)` time, `O(1)` space.
+  - **Practice Problems (LC / GFG):** Maximum Subarray (LC 53), Minimum Subarray Sum (GFG), Maximum Product Subarray (LC 152), Maximum Subarray Sum with One Deletion (LC 1186), Maximum Absolute Sum of Any Subarray (LC 1749), Maximum Sum Circular Subarray (LC 918).
+- **Interview tip:** Remember the all-negative array edge case—initialize `best = nums[0]` and `cur = nums[0]` (not `0`) unless empty subarrays are allowed.
+
+---
+
+### 11. Prefix Sum — Pattern 5
+
+- **Simple explanation:** A Prefix Sum array precomputes cumulative sums (`prefix[i] = prefix[i-1] + arr[i]`) so any contiguous range sum `(l, r)` can be answered in `O(1)` time.
+- **Key details / Trade-offs:**
+  - **When to use:** Multiple range sum queries on immutable arrays/matrices, or counting subarrays whose sum equals `K` (combined with a HashMap storing `{prefix_sum: count}`).
+  - **Complexity:** `O(n)` preprocessing, `O(1)` per query, `O(n)` space (or `O(m * n)` for 2D matrix prefix sums).
+  - **Template:**
+    ```java
+    prefix[0] = arr[0];
+    for (int i = 1; i < n; i++) prefix[i] = prefix[i - 1] + arr[i];
+    // Query (l, r) inclusive:
+    int sum = prefix[r] - (l > 0 ? prefix[l - 1] : 0);
+    ```
+  - **Common Interview Problems (Q20–Q24):**
+    - **Q20.** Range Sum Query — Immutable (LC 303)
+    - **Q21.** Range Sum Query 2D — Immutable (LC 304)
+    - **Q22.** Subarray Sum Equals K (LC 560)
+    - **Q23.** Minimum Size Subarray Sum (LC 209 — Sliding Window for positives; Prefix Sum + Monotonic Deque LC 862 for negatives)
+    - **Q24.** Product of Array Except Self (LC 238 — prefix & suffix products)
+  - **Additional Practice (LC / GFG):** Find Pivot Index (LC 724), Subarray Sums Divisible by K (LC 974), Contiguous Array (LC 525), Shortest Subarray with Sum ≥ K (LC 862), Count of Range Sum (LC 327).
+- **Interview tip:** When combining Prefix Sum with a HashMap for LC 560, always seed `map.put(0, 1)` before the loop to handle subarrays starting at index `0`.
+
+---
+
+### 12. Merge Intervals — Pattern 13
+
+- **Simple explanation:** Interval problems sort intervals by start (or end) time and linearly scan to merge overlaps (`curr.start <= prev.end`), insert new intervals, or track concurrent active intervals.
+- **Key details / Trade-offs:**
+  - **When to use:** Merging overlapping time ranges, finding intersections between two interval lists, or calculating minimum meeting rooms / peak CPU load.
+  - **Complexity:** `O(n log n)` time (dominated by sorting), `O(n)` space for output (or `O(n)` heap for room scheduling).
+  - **Practice Problems (LC / GFG):** Merge Intervals (LC 56), Insert Interval (LC 57), Interval List Intersections (LC 986), Overlapping Intervals (GFG), Minimum Meeting Rooms (GFG / LC 253), Maximum CPU Load (GFG), Employee Free Time (LC 759).
+- **Interview tip:** Clarify whether touching intervals like `[1, 4]` and `[4, 5]` count as overlapping (`<=` vs `<`), as this varies between "merge intervals" and "meeting rooms."
+
+---
+
+### 13. Greedy — Pattern 12
+
+- **Simple explanation:** Greedy algorithms make the locally optimal choice at each step without backtracking, working whenever a problem satisfies the greedy-choice property and optimal substructure.
+- **Key details / Trade-offs:**
+  - **When to use:** Activity/interval scheduling (sort by earliest end time), Jump Game reachability, fractional knapsack, and greedy + heap task scheduling.
+  - **Trade-offs:** Fast `O(n)` or `O(n log n)` runtime and minimal space, but fails when local choices block a global optimum (e.g., 0/1 Knapsack or Coin Change with arbitrary denominations—use DP instead).
+  - **Practice Problems (LC / GFG):** Merge Intervals (LC 56), Non-overlapping Intervals (LC 435), Minimum Number of Arrows to Burst Balloons (LC 452), Jump Game I & II (LC 55, 45), Jump Game III (LC 1306), Task Scheduler (LC 621), Maximum Number of Events That Can Be Attended (LC 1353), Course Schedule III (LC 630), Lemonade Change (LC 860), Assign Cookies (LC 455), Fractional Knapsack (GFG).
+- **Interview tip:** Briefly justify *why* your greedy choice is safe (exchange argument) or give a counterexample showing why a naive greedy approach fails before switching to DP.
+
+---
+
+### 14. Heap / Priority Queue — Pattern 11
+
+- **Simple explanation:** A Heap (Priority Queue) is a complete binary tree that maintains the minimum or maximum element at the root in `O(log n)` per insert/delete and `O(1)` per peek.
+- **Key details / Trade-offs:**
+  - **When to use:** Top K / Kth largest or smallest (use a min-heap of size `k` for Kth largest in `O(n log k)`), K-way merge of sorted lists, two-heap streaming median, and greedy scheduling.
+  - **Complexity:** `O(log n)` insert/pop, `O(1)` peek, `O(n)` heapify, `O(k)` or `O(n)` space.
+  - **Template:**
+    ```java
+    PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+    minHeap.offer(x); // O(log n)
+    int top = minHeap.peek(); // O(1)
+    int min = minHeap.poll(); // O(log n)
+    ```
+  - **Common Interview Problems (Q25–Q29):**
+    - **Q25.** Kth Largest Element in an Array (LC 215)
+    - **Q26.** Merge k Sorted Lists (LC 23)
+    - **Q27.** Top K Frequent Elements (LC 347)
+    - **Q28.** Dijkstra's Shortest Path (LC 743)
+    - **Q29.** Find Median from Data Stream (LC 295 — max-heap for lower half, min-heap for upper half)
+  - **Additional Practice (LC / GFG):** Kth Smallest (GFG), Top K Frequent Words (LC 692), K Closest Points to Origin (LC 973), Find K Closest Elements (LC 658), The K Weakest Rows in a Matrix (LC 1337), Merge K Sorted Arrays (GFG), Kth Smallest in Sorted Matrix (LC 378), Last Stone Weight (LC 1046), Task Scheduler (LC 621), Reorganize String (LC 767), Minimum Number of Refueling Stops (LC 871), IPO (LC 502), Course Schedule III (LC 630), Sliding Window Median (LC 480), Meeting Rooms II (LC 253), Smallest Range Covering Elements from K Lists (LC 632).
+- **Interview tip:** To find the **Kth largest** element, use a **min-heap** of size `k` (evicting smaller elements so the `k`th largest sits at the root), not a max-heap of size `n`.
+
+---
+
+### 15. Trees (DFS, BFS, Paths & BST)
+
+- **Simple explanation:** Binary trees and Binary Search Trees (BSTs) are acyclic hierarchical structures solved either recursively via DFS (pre/in/post-order, bottom-up return values) or iteratively via BFS (level-order queue).
+- **Key details / Trade-offs:**
+  - **When to use:** Tree traversals, structural checks (symmetry, balance, completeness), Lowest Common Ancestor (LCA), root-to-leaf or any-node path sums, and BST properties (inorder traversal yields sorted order).
+  - **Complexity:** `O(n)` time (visits each node once), `O(h)` space for DFS (`O(log n)` balanced, `O(n)` skewed) or `O(w)` max width for BFS.
+  - **Practice Problems (LC / GFG):**
+    - *Traversals:* Inorder / Preorder / Postorder (LC 94, 144, 145), Level Order I & II (LC 102, 107), Zigzag Level Order (LC 103), Binary Tree Right Side View (LC 199).
+    - *Properties & Structure:* Min/Max Depth (LC 111, 104), Balanced Binary Tree (LC 110), Diameter of Binary Tree (LC 543), Completeness of Binary Tree (LC 958), Invert Tree (LC 226), Symmetric Tree (LC 101), Same Tree (LC 100), Subtree of Another Tree (LC 572), Flip Equivalent (LC 951).
+    - *Paths & LCA:* Path Sum I & II (LC 112, 113), Sum Root to Leaf Numbers (LC 129), Binary Tree Maximum Path Sum (LC 124), Count Good Nodes (LC 1448), Binary Tree Paths (LC 257), LCA of Binary Tree (LC 236), LCA of Deepest Leaves (LC 1123).
+    - *BST & Construction:* Search in BST (LC 700), LCA of BST (LC 235), Two Sum IV (LC 653), Kth Smallest in BST (LC 230), Validate BST (LC 98), Recover BST (LC 99), Construct from Pre+In / Post+In (LC 105, 106), Sorted Array to BST (LC 108).
+- **Interview tip:** Distinguish between *top-down* DFS (passing state down, e.g., target sum or min/max bounds for Validate BST) and *bottom-up* DFS (returning height/diameter/sum up to the parent).
+
+---
+
+### 16. Backtracking — Pattern 10
+
+- **Simple explanation:** Backtracking builds solutions incrementally using DFS and immediately undoes ("backtracks") a choice whenever it violates constraints or finishes exploring a branch.
+- **Key details / Trade-offs:**
+  - **When to use:** Generating all subsets, permutations, combinations, or solving constraint puzzles (N-Queens, Sudoku, Word Search) where greedy/DP cannot enumerate all valid configurations.
+  - **Complexity:** Exponential/factorial—typically `O(2^n)` for subsets or `O(n!)` for permutations, with `O(n)` recursion stack space.
+  - **Template:**
+    ```java
+    void backtrack(int[] nums, int index) {
+        if (index == nums.length) {
+            recordSolution();
+            return;
+        }
+        for (int i = index; i < nums.length; i++) {
+            if (isValid(nums, i)) {
+                // make choice
+                backtrack(nums, i + 1);
+                // undo choice (backtrack)
+            }
         }
     }
-    return -1; // not found
-}
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(log n)` (each step halves the search space)
-- **Space Complexity:** `O(1)` (iterative version)
-
-### Common Interview Problems
-- **Q15.** Find the First / Last Occurrence of an Element
-- **Q16.** Find the Smallest / Largest Element in a Sorted Array
-- **Q17.** Search in a Rotated Sorted Array
-- **Q18.** Find the Peak Element
-- **Q19.** Square Root of a Number (using binary search)
+    ```
+  - **Common Interview Problems (Q35–Q39):**
+    - **Q35.** N-Queens (LC 51)
+    - **Q36.** Sudoku Solver (LC 37)
+    - **Q37.** Word Search (LC 79 / 212)
+    - **Q38.** Combination Sum (LC 39 / 40 / 77)
+    - **Q39.** Permutations (LC 46 / 47 / 60)
+  - **Additional Practice (LC / GFG):** Subsets I & II (LC 78, 90), Palindrome Partitioning (LC 131), Generate Parentheses (LC 22), Letter Combinations of a Phone Number (LC 17), Robot Room Cleaner (LC 489).
+- **Interview tip:** Sort the input first when handling duplicates (e.g., `Subsets II`, `Combination Sum II`), and skip `if (i > start && nums[i] == nums[i - 1]) continue;` to prune duplicate branches cleanly.
 
 ---
 
-## Pattern 5: Prefix Sum
+## 🔴 Level 3: Hard — System Design, Scale & Production
 
-*Precompute sums to answer range queries in constant time.*
+### 17. BFS (Breadth-First Search) — Pattern 8
 
-### What Is It?
-A prefix sum array stores at index `i` the sum of elements from the start (`0`) up to index `i`:
-`prefix[i] = prefix[i - 1] + arr[i]`.
-It allows answering range sum queries in `O(1)` time after `O(n)` preprocessing.
-
-### When to Use
-- When you need to find the sum of a subarray or range.
-- When multiple range queries are given on the same array.
-- When you want to reduce query time complexity from `O(n)` to `O(1)`.
-
-### Example Problem
-Given an array, answer multiple queries for the sum of elements between `l` and `r` (inclusive).
-- **Array:** `[2, 1, 3, 4, 5]`
-- **Prefix Sum:** `[2, 3, 6, 10, 15]`
-- **Queries:** `(0, 2)`, `(1, 3)`, `(2, 4)`
-- **Step-by-step:**
-  1. Build the prefix sum array once: `prefix[i] = prefix[i - 1] + arr[i]`.
-  2. To get the sum from `l` to `r`: `sum = prefix[r] - (l > 0 ? prefix[l - 1] : 0)`.
-  3. Answer each query in `O(1)` time.
-
-### Template / Pseudocode
-```java
-// Build prefix sum array
-prefix[0] = arr[0];
-for (int i = 1; i < n; i++) {
-    prefix[i] = prefix[i - 1] + arr[i];
-}
-
-// Answer query (l, r)
-int sum = prefix[r];
-if (l > 0) sum -= prefix[l - 1];
-return sum;
-```
-
-### Time & Space Complexity
-- **Preprocessing Time:** `O(n)`
-- **Query Time:** `O(1)`
-- **Space Complexity:** `O(n)` (for the prefix sum array)
-
-### Common Interview Problems
-- **Q20.** Range Sum Query (Immutable Array)
-- **Q21.** Range Sum Query 2D (Matrix)
-- **Q22.** Subarray Sum Equals K
-- **Q23.** Minimum Size Subarray Sum
-- **Q24.** Product of Array Except Self
+- **Simple explanation:** BFS explores a graph or tree level by level using a FIFO queue, guaranteeing the shortest path (minimum number of edges) in any unweighted graph.
+- **Key details / Trade-offs:**
+  - **When to use:** Shortest path in unweighted graphs/grids, multi-source spreading (e.g., Rotting Oranges), level-order tree traversal, and bipartite graph checking.
+  - **Complexity:** `O(V + E)` time, `O(V)` space for the queue and `visited` set/array.
+  - **Template:**
+    ```java
+    void bfs(int start) {
+        Queue<Integer> queue = new LinkedList<>();
+        boolean[] visited = new boolean[n];
+        queue.add(start);
+        visited[start] = true;
+        while (!queue.isEmpty()) {
+            int node = queue.poll();
+            for (int neighbor : adj[node]) {
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    queue.add(neighbor);
+                }
+            }
+        }
+    }
+    ```
+  - **Common Interview Problems (Q30–Q34):**
+    - **Q30.** Shortest Path in Unweighted Graph (GFG)
+    - **Q31.** Binary Tree Level Order Traversal (LC 102)
+    - **Q32.** All Nodes Distance K in Binary Tree (LC 863)
+    - **Q33.** Find if Path Exists in Graph (LC 1971)
+    - **Q34.** Is Graph Bipartite? (LC 785)
+  - **Additional Practice (LC / GFG):** Number of Islands (LC 200), Clone Graph (LC 133), Max Area of Island (LC 695), Rotting Oranges (LC 994), Word Ladder (LC 127).
+- **Interview tip:** Always mark nodes as `visited` **at enqueue time** (not when polling from the queue), or duplicate nodes will flood the queue and cause Memory Limit / Time Limit Exceeded.
 
 ---
 
-## Pattern 6: Heap / Priority Queue
+### 18. DFS (Depth-First Search) — Pattern 9
 
-*Use a heap (priority queue) to efficiently find the smallest or largest element.*
-
-### What Is It?
-A heap is a complete binary tree where each parent node has a higher (for max-heap) or lower (for min-heap) priority than its children. A priority queue is usually implemented using a heap.
-- **Min-Heap properties:** Parent <= children; complete binary tree; root is the smallest element.
-
-### When to Use
-- When you need to find the `k` largest or `k` smallest elements.
-- When you need to process elements in sorted order without performing a full sort.
-- When solving problems like Kth largest/smallest, top K, or graph algorithms (e.g., Dijkstra's algorithm).
-
-### Example Problem
-Find the 3rd largest element in an array.
-- **Array:** `[10, 4, 7, 1, 20, 15]` -> **Answer:** `15`
-- **Approach (Using a Min-Heap):**
-  - Maintain a min-heap of size `k = 3` as you iterate through the array (or build a max-heap and extract the maximum element `3` times). The root of the size-3 min-heap (or 3rd extracted max) is `15`. *(Note: Building a min-heap of all `n` elements and extracting 3 times yields the 3rd smallest element, `7`, rather than the 3rd largest.)*
-
-### Template / Pseudocode
-```java
-// Min Heap (smallest element at top)
-class MinHeap {
-    PriorityQueue<Integer> pq = new PriorityQueue<>();
-
-    void add(int x) {
-        pq.offer(x); // O(log n)
-    }
-
-    int getMin() {
-        return pq.peek(); // O(1)
-    }
-
-    int removeMin() {
-        return pq.poll(); // O(log n)
-    }
-}
-```
-
-### Time & Space Complexity
-- **Insert:** `O(log n)`
-- **Delete (extract min/max):** `O(log n)`
-- **Peek:** `O(1)`
-- **Space:** `O(n)`
-
-### Common Interview Problems
-- **Q25.** Kth Largest Element in an Array
-- **Q26.** Merge K Sorted Lists
-- **Q27.** Top K Frequent Elements
-- **Q28.** Dijkstra's Shortest Path
-- **Q29.** Find Median from Data Stream
-
----
-
-## Pattern 7: BFS (Breadth-First Search)
-
-*Explore nodes level by level using a queue.*
-
-### What Is It?
-BFS (Breadth-First Search) is a graph traversal algorithm that explores all neighbors of a node first before moving to the next level. It uses a queue to keep track of nodes to visit.
-
-### When to Use
-- To find the shortest path in an unweighted graph (minimum number of edges).
-- To check if a node is reachable from the source.
-- For level-order traversal in a tree.
-- To solve problems where all nodes at the same level must be explored first.
-
-### Example Problem
-Find the shortest path from node `1` to node `4` in an unweighted graph.
-- **Traversal order:** Visited level by level (Level 0 -> Level 1 -> Level 2, etc.) -> Output: Shortest path (`3` edges in the example graph).
-
-### Step-by-Step
-1. Mark the start node as visited and add it to the queue.
-2. Remove a node from the queue and visit its unvisited neighbors.
-3. Mark them as visited and add them to the queue.
-4. Repeat until the queue is empty (or the target is found).
-
-### Template / Pseudocode
-```java
-void bfs(int start) {
-    Queue<Integer> queue = new LinkedList<>();
-    boolean[] visited = new boolean[n];
-    queue.add(start);
-    visited[start] = true;
-
-    while (!queue.isEmpty()) {
-        int node = queue.poll();
-        // process node (e.g., print, check, etc.)
+- **Simple explanation:** DFS explores as deep as possible along each branch before backtracking, using recursion or an explicit stack to map connected components, detect cycles, and traverse all paths.
+- **Key details / Trade-offs:**
+  - **When to use:** Flood-fill / connected components on grids or graphs, cycle detection in directed/undirected graphs, and exploring all paths.
+  - **Complexity:** `O(V + E)` time, `O(V)` space (recursion stack + visited array).
+  - **Template:**
+    ```cpp
+    void dfs(int node, vector<bool>& visited, vector<vector<int>>& adj) {
+        visited[node] = true;
         for (int neighbor : adj[node]) {
             if (!visited[neighbor]) {
-                visited[neighbor] = true;
-                queue.add(neighbor);
+                dfs(neighbor, visited, adj);
             }
         }
     }
-}
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(V + E)` (`V` = vertices, `E` = edges)
-- **Space Complexity:** `O(V)` (queue + visited array)
-
-### Common Interview Problems
-- **Q30.** Shortest Path in Unweighted Graph
-- **Q31.** Level Order Traversal (Tree)
-- **Q32.** Find All Nodes at Distance K
-- **Q33.** Check If a Path Exists
-- **Q34.** Bipartite Graph Check
+    ```
+  - **Common Interview Problems (Q40–Q44):**
+    - **Q40.** Find if Path Exists Between Two Nodes
+    - **Q41.** Detect Cycle in a Graph (Undirected / Directed, GFG)
+    - **Q42.** Find All Connected Components (LC 547 / 200)
+    - **Q43.** Solve Puzzles (N-Queens, Sudoku)
+    - **Q44.** Generate All Permutations / Combinations
+  - **Additional Practice (LC / GFG):** Surrounded Regions (LC 130), Find Eventual Safe States (LC 802), Clone Graph (LC 133), Max Area of Island (LC 695).
+- **Interview tip:** For cycle detection in a **directed** graph using DFS, track 3 states (`0 = unvisited`, `1 = visiting / in current path`, `2 = visited`)—a cycle exists only if you hit a `visiting` (`1`) node.
 
 ---
 
-## Pattern 8: Backtracking
+### 19. Graph Patterns & Shortest Paths — Pattern 16
 
-*Build a solution incrementally; if it doesn't work, backtrack and try another path.*
-
-### What Is It?
-Backtracking is a technique used to solve problems by exploring all possible solutions. If a choice leads to a dead end, it undoes the last step (backtracks) and tries a different path.
-
-### When to Use
-- When the problem involves multiple choices or combinations.
-- When you need to find all possible solutions or just one valid solution.
-- When greedy or dynamic programming is not applicable.
-
-### Example Problem
-Find all possible ways to place 2 queens on a `4 x 4` chessboard (N-Queens - simplified).
-- **One valid output:** `(1, 1)` and `(4, 4)` (or `(1, 1)` and `(2, 3)`).
-- **Step-by-step:**
-  1. Place a queen in the first column (e.g., `(1, 1)`).
-  2. Check if placing the next queen is safe (no attack; e.g., `(2, 1)` is not safe -> backtrack and try `(2, 3)`).
-  3. Move to the next column and repeat.
-  4. If not safe, backtrack and try another row.
-  5. Continue until all columns are filled or no option is left.
-
-### Template / Pseudocode
-```java
-void backtrack(int[] nums, int index) {
-    if (index == nums.length) {
-        printSolution();
-        return;
-    }
-    for (int i = 0; i < nums.length; i++) {
-        if (isValid(nums, i)) {
-            // make choice (e.g., place, add, include)
-            backtrack(nums, index + 1);
-            // undo choice (backtrack)
-        }
-    }
-}
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(N!)` (in worst case, e.g., N-Queens, permutations)
-- **Space Complexity:** `O(N)` (recursion stack + auxiliary space)
-
-### Common Interview Problems
-- **Q35.** N-Queens
-- **Q36.** Sudoku Solver
-- **Q37.** Word Search
-- **Q38.** Combination Sum
-- **Q39.** Permutations
-
----
-
-## Pattern 9: DFS (Depth-First Search)
-
-*Explore as deep as possible, then backtrack.*
-
-### What Is It?
-DFS is a graph traversal algorithm that explores as far as possible along each branch before backtracking. It uses a stack (implicitly via recursion or explicitly) to keep track of the path.
-
-### When to Use
-- When you need to find a path or a solution in a graph or tree.
-- When you want to detect cycles.
-- When the problem requires exploring all possible paths (e.g., permutations, combinations).
-
-### Example Problem
-Given a graph, perform DFS starting from node `1` and print the visiting order.
-- **Example traversal:** Start at `1` -> go to `2` -> go to `4` (then backtrack) -> visit `5`, then `3`.
-- **Step-by-step (Recursive):**
-  1. Start from the given node.
-  2. Mark the node as visited.
-  3. Recursively visit all unvisited neighbors.
-  4. Backtrack when there are no more unvisited neighbors.
-
-### Template / Pseudocode
-```cpp
-void dfs(int node, vector<bool>& visited, vector<vector<int>>& adj) {
-    visited[node] = true;
-    cout << node << " "; // print or process node
-    for (int neighbor : adj[node]) {
-        if (!visited[neighbor]) {
-            dfs(neighbor, visited, adj);
-        }
-    }
-}
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(V + E)` (visit each node and edge once)
-- **Space Complexity:** `O(V)` (recursion stack + visited array)
-
-### Common Interview Problems
-- **Q40.** Find If a Path Exists Between Two Nodes
-- **Q41.** Detect Cycle in a Graph
-- **Q42.** Find All Connected Components
-- **Q43.** Solve Puzzles (e.g., N-Queens)
-- **Q44.** Generate All Permutations / Combinations
-
----
-
-## Pattern 10: Topological Sort
-
-*A linear ordering of nodes in a DAG such that for every directed edge `u -> v`, node `u` comes before node `v`.*
-
-### What Is It?
-Topological Sort is a graph algorithm that produces a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge `u -> v`, `u` comes before `v`.
-
-### When to Use
-- When you have dependencies (e.g., course prerequisites, task scheduling).
-- When you need an order in which tasks can be completed.
-- When the graph is a DAG (no cycles).
-
-### Example Problem
-Given a set of courses and their prerequisites, find a valid order to complete all courses.
-- **Step-by-step (Kahn's Algorithm):**
-  1. Calculate in-degrees of all nodes.
-  2. Add all nodes with in-degree `0` to the queue.
-  3. Remove a node from the queue and reduce the in-degree of its neighbors.
-  4. Add neighbors whose in-degree becomes `0` to the queue.
-  5. Repeat until all nodes are processed.
-
-### Template / Pseudocode
-```cpp
-vector<int> topoSort(int V, vector<vector<int>>& adj) {
-    vector<int> inDegree(V, 0);
-    // Calculate in-degree
-    for (int u = 0; u < V; u++) {
-        for (int v : adj[u]) {
-            inDegree[v]++;
-        }
-    }
-
-    queue<int> q;
-    // Add nodes with in-degree 0
-    for (int i = 0; i < V; i++) {
-        if (inDegree[i] == 0) q.push(i);
-    }
-
-    vector<int> ans;
-    while (!q.empty()) {
-        int u = q.front();
-        q.pop();
-        ans.push_back(u);
-        for (int v : adj[u]) {
-            if (--inDegree[v] == 0) q.push(v);
-        }
-    }
-    return ans;
-}
-```
-
-### Time & Space Complexity
-- **Time Complexity:** `O(V + E)` (visit each node and edge once)
-- **Space Complexity:** `O(V + E)` (in-degree array + queue + result array)
-
-### Common Interview Problems
-- **Q45.** Course Schedule (LeetCode 207)
-- **Q46.** Find Order of Alien Dictionary (LeetCode 269)
-- **Q47.** Minimum Time to Finish All Tasks (LeetCode 2050)
-
----
-
-## Pattern 11: Graph Patterns
-
-*Solve problems involving multiple nodes and their connections using graph algorithms.*
-
-### What Is It?
-A graph is a collection of nodes (vertices) connected by edges. Graph patterns help solve problems like finding shortest paths, connected components, cycles, and more using algorithms such as BFS, DFS, etc.
-
-### When to Use
-- When the problem involves relationships between multiple nodes.
-- When you need to find shortest paths, connected components, or cycles.
-- When the input is represented as an adjacency list or adjacency matrix.
-
-### Example Problem
-Find the shortest path from node `0` to node `4` in an unweighted graph (`3` edges).
-- **Step-by-step (BFS):**
-  1. Start from the source node (`0`).
-  2. Add all unvisited neighbors to the queue.
-  3. Mark them as visited.
-  4. Repeat until the target is found or the queue is empty.
-
-### Template / Pseudocode (BFS)
-```java
-boolean bfs(int start, int target) {
-    Queue<Integer> queue = new LinkedList<>();
-    boolean[] visited = new boolean[n];
-    queue.add(start);
-    visited[start] = true;
-
-    while (!queue.isEmpty()) {
-        int node = queue.poll();
-        if (node == target) {
-            return true; // path found
-        }
-        for (int nei : adj[node]) {
-            if (!visited[nei]) {
-                visited[nei] = true;
-                queue.add(nei);
+- **Simple explanation:** Weighted and complex graph problems model entities as vertices and relationships as edges, using Dijkstra's (non-negative weights), Bellman-Ford (negative weights), or Prim's/Kruskal's (Minimum Spanning Tree) to optimize paths or connectivity.
+- **Key details / Trade-offs:**
+  - **When to use:** Weighted shortest paths, network delay, minimum-effort grid paths, K-stop flight constraints, and minimum-cost network wiring (MST).
+  - **Complexity:** Dijkstra: `O((V + E) log V)` with min-heap; Bellman-Ford: `O(V * E)`; Prim's MST: `O((V + E) log V)`.
+  - **Template (Target-Seeking BFS):**
+    ```java
+    boolean bfs(int start, int target) {
+        Queue<Integer> queue = new LinkedList<>();
+        boolean[] visited = new boolean[n];
+        queue.add(start);
+        visited[start] = true;
+        while (!queue.isEmpty()) {
+            int node = queue.poll();
+            if (node == target) return true;
+            for (int nei : adj[node]) {
+                if (!visited[nei]) {
+                    visited[nei] = true;
+                    queue.add(nei);
+                }
             }
         }
+        return false;
     }
-    return false; // no path
-}
-```
+    ```
+  - **Common Interview Problems (Q48–Q52):**
+    - **Q48.** Shortest Path in Unweighted Graph
+    - **Q49.** Connected Components (LC 547)
+    - **Q50.** Detect Cycle (BFS / DFS)
+    - **Q51.** Bipartite Graph Check (LC 785)
+    - **Q52.** Number of Islands — Grid as Graph (LC 200)
+  - **Additional Practice (LC / GFG):** Adjacency List Representation (GFG), Network Delay Time (LC 743), Cheapest Flights Within K Stops (LC 787), Find the City With the Smallest Number of Neighbors (LC 1334), Path With Minimum Effort (LC 1631), Swim in Rising Water (LC 778), Dijkstra / Bellman-Ford / Prim MST (GFG).
+- **Interview tip:** Know when Dijkstra fails: if edges can have **negative weights**, Dijkstra gives wrong answers and you must use Bellman-Ford (or BFS/DP if bounded by `K` stops like LC 787).
 
-### Time & Space Complexity
-- **Time Complexity:** `O(V + E)` (visit each node and edge once)
-- **Space Complexity:** `O(V)` (visited array + queue)
+---
 
-### Common Interview Problems
-- **Q48.** Shortest Path (Unweighted Graph)
-- **Q49.** Connected Components
-- **Q50.** Detect Cycle (BFS / DFS)
-- **Q51.** Bipartite Graph Check
-- **Q52.** Number of Islands (Grid as Graph)
+### 20. Topological Sort — Pattern 17
+
+- **Simple explanation:** Topological Sort produces a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge `u -> v`, `u` appears before `v`.
+- **Key details / Trade-offs:**
+  - **When to use:** Course prerequisites, build/package dependency resolution, task scheduling with dependencies, and cycle detection in directed graphs (if sorted output length `< V`, a cycle exists).
+  - **Complexity:** `O(V + E)` time, `O(V + E)` space for adjacency list, in-degree array, and queue.
+  - **Template (Kahn's Algorithm — BFS):**
+    ```cpp
+    vector<int> topoSort(int V, vector<vector<int>>& adj) {
+        vector<int> inDegree(V, 0);
+        for (int u = 0; u < V; u++)
+            for (int v : adj[u]) inDegree[v]++;
+        queue<int> q;
+        for (int i = 0; i < V; i++)
+            if (inDegree[i] == 0) q.push(i);
+        vector<int> ans;
+        while (!q.empty()) {
+            int u = q.front(); q.pop();
+            ans.push_back(u);
+            for (int v : adj[u])
+                if (--inDegree[v] == 0) q.push(v);
+        }
+        return ans; // if ans.size() < V, graph has a cycle
+    }
+    ```
+  - **Common Interview Problems (Q45–Q47):**
+    - **Q45.** Course Schedule I & II (LC 207, 210)
+    - **Q46.** Alien Dictionary (LC 269)
+    - **Q47.** Parallel Courses III / Minimum Time to Finish All Tasks (LC 2050)
+- **Interview tip:** Prefer **Kahn's Algorithm (BFS)** in interviews because it naturally detects cycles (`ans.size() != V`) and extends cleanly to level-by-level / parallel-time DP (like LC 2050).
+
+---
+
+### 21. Union Find (Disjoint Set Union) — Pattern 18
+
+- **Simple explanation:** Union Find tracks disjoint sets of elements and supports near-`O(1)` (`O(α(n))`) `find` (with path compression) and `union` (by rank/size) operations to test dynamic connectivity.
+- **Key details / Trade-offs:**
+  - **When to use:** Dynamic graph connectivity, counting connected components as edges are added, detecting cycles in undirected graphs, and Kruskal's MST.
+  - **Trade-offs:** `O(α(n))` amortized per operation (~constant), `O(V)` space. Simpler than DFS/BFS when edges arrive dynamically.
+  - **Practice Problems (LC / GFG):** Number of Provinces (LC 547), Redundant Connection (LC 684), Number of Operations to Make Network Connected (LC 1319).
+- **Interview tip:** Always implement both **path compression** in `find()` and **union by rank/size** in `union()`—without both, worst-case operations degrade to `O(n)`.
+
+---
+
+### 22. Dynamic Programming — Pattern 15
+
+- **Simple explanation:** Dynamic Programming (DP) solves optimization and counting problems with overlapping subproblems and optimal substructure by caching results top-down (memoization) or building them bottom-up (tabulation).
+- **Key details / Trade-offs:**
+  - **When to use:** Counting ways, min/max cost, longest/shortest subsequences, 0/1 or unbounded knapsack, grid paths, interval DP, and bitmask DP on small `n` (`n <= 20`).
+  - **Trade-offs:** Reduces exponential `O(2^n)` recursion to polynomial `O(states * transitions)` time; space can often be optimized from `O(n^2)` to `O(n)` using rolling arrays.
+  - **Practice Problems (LC / GFG):**
+    - *1D DP:* Climbing Stairs (LC 70), House Robber (LC 198), Coin Change (LC 322), Buy/Sell Stock I–IV (LC 121, 122, 123, 188).
+    - *2D / Grid DP:* Unique Paths (LC 62), Minimum Path Sum (LC 64), Edit Distance (LC 72).
+    - *Knapsack:* Partition Equal Subset Sum (LC 416), Target Sum (LC 494), Ones and Zeroes (LC 474), 0/1 Knapsack & Subset Sum (GFG).
+    - *Sequence DP:* Longest Increasing Subsequence (LC 300), Longest Common Subsequence (LC 1143), Longest Palindromic Subsequence (LC 516).
+    - *Interval DP:* Burst Balloons (LC 312), Minimum Score Triangulation (LC 1039), Guess Number Higher or Lower II (LC 375), Minimum Cost to Cut a Stick (LC 1547).
+    - *Bitmask DP:* Shortest Path Visiting All Nodes (LC 847), Beautiful Arrangement (LC 526), Minimum Number of Work Sessions (LC 1986).
+- **Interview tip:** Always define your **DP state** in one clear English sentence (e.g., `dp[i][w]` = max value using first `i` items with capacity `w`) before writing a single line of recurrence code.
+
+---
+
+### 23. Trie (Prefix Tree) — Pattern 19
+
+- **Simple explanation:** A Trie stores strings character-by-character along tree edges, enabling `O(L)` prefix search, insertion, and autocomplete independent of the total number of stored words `N`.
+- **Key details / Trade-offs:**
+  - **When to use:** Autocomplete / prefix matching, multi-word grid search (Word Search II), dictionary with wildcards, and maximum XOR pairs (using a binary 0/1 bit-trie).
+  - **Trade-offs:** `O(L)` lookup/insert time (where `L` is word length), but `O(N * L * alphabet_size)` memory; use a HashMap for children instead of a fixed `26`-element array if the alphabet is sparse.
+  - **Practice Problems (LC / GFG):** Implement Trie (LC 208), Word Search II (LC 212), Maximum XOR of Two Numbers in an Array (LC 421).
+- **Interview tip:** Pair a Trie with DFS/backtracking on grids (like Word Search II) so you can prune invalid prefixes immediately instead of scanning the entire word list per cell.
+
+---
+
+### 24. Bit Manipulation
+
+- **Simple explanation:** Bit manipulation operates directly on binary representations using `&`, `|`, `^`, `~`, and bit shifts (`<<`, `>>`) for `O(1)` flags, parity checks, and space-free arithmetic.
+- **Key details / Trade-offs:**
+  - **When to use:** Finding unique/missing numbers (`a ^ a = 0`, `a ^ 0 = a`), counting set bits (`n & (n - 1)` clears the lowest set bit), subset enumeration (`0` to `2^n - 1`), and arithmetic without `+`/`-`.
+  - **Complexity:** `O(1)` or `O(log n)` (number of bits, typically 32/64), `O(1)` space.
+  - **Practice Problems (LC / GFG):** Single Number (LC 136), Number of 1 Bits (LC 191), Counting Bits (LC 338), Missing Number (LC 268), Sum of Two Integers (LC 371).
+- **Interview tip:** Memorize `n & (n - 1)` (clears the rightmost `1` bit) and `n & -n` (isolates the rightmost `1` bit)—they unlock almost every bit-counting and Fenwick Tree problem.
+
+---
+
+### 25. Range Structures: Segment Tree & Fenwick Tree (BIT)
+
+- **Simple explanation:** Segment Trees and Fenwick Trees (Binary Indexed Trees) support both **point/range updates** and **range aggregate queries** (sum, min, max) in `O(log n)` time on mutable arrays.
+- **Key details / Trade-offs:**
+  - **When to use:** Dynamic range sum/min/max queries with updates (where static Prefix Sum would take `O(n)` per update), 2D mutable range sums, and counting inversions / range sums.
+  - **Trade-offs:** Fenwick Tree is simpler to code and uses `O(n)` space, but only handles invertible operations (like sum/XOR); Segment Tree uses `O(4n)` space and handles any associative operation (min, max, GCD) plus lazy propagation for range updates.
+  - **Complexity:** `O(n)` build, `O(log n)` update, `O(log n)` query.
+  - **Practice Problems (LC / GFG):**
+    - *Segment Tree:* Range Sum Query — Mutable (LC 307), Count of Smaller Numbers After Self (LC 315), Reverse Pairs (LC 493).
+    - *Fenwick Tree (BIT):* Range Sum Query — Mutable (LC 307), Range Sum Query 2D — Mutable (LC 308), Count of Range Sum (LC 327).
+- **Interview tip:** In interviews, reach for a **Fenwick Tree** first for mutable prefix/range sums (15 lines of code), and reserve **Segment Trees** for range min/max or lazy range updates.
