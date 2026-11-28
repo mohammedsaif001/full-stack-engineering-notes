@@ -12,3 +12,12 @@
 8. **Last 30 Days** — Discover trends from recent discussions.
 9. **Scrapling** — Scrape websites for research insights.
 10. **Diagram Design** — Create interactive technical illustrations.
+
+
+---
+
+## Agent Skills, Frameworks & Personal Knowledge Links
+
+1. **Superpowers (obra)** — [obra/superpowers](https://github.com/obra/superpowers): Agentic skills framework for coding agents (`/plugin install superpowers@claude-plugins-official`). Core workflow: brainstorming → git worktrees → writing plans → subagent-driven development → TDD → code review → finishing branch, plus systematic debugging and verification-before-completion.
+2. **skills.sh — Agent Skills Directory** — [skills.sh](https://skills.sh): Catalog/leaderboard of agent skills (`npx skills add <owner/repo>`). Notable skills: `find-skills` (`vercel-labs/skills`), `agent-browser` (`vercel-labs/agent-browser`), `hyperframes` (`heygen-com`), `design-mobile-apps`.
+3. **Grounded Brain (DeepWiki)** — [deepwiki.com/mohammedsaif001/grounded-brain-notebook-llm](https://deepwiki.com/mohammedsaif001/grounded-brain-notebook-llm/3.1-workspaces): Personal project architecture docs.

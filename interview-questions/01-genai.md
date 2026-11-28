@@ -604,3 +604,28 @@
   - **Personalized Learning:** Loop: `Estimate Mastery (BKT/IRT) → Choose Concept → Teach → Practice → Schedule Review (FSRS/SM-2)`. Use LLMs for item generation, feedback, and Socratic dialogue; measure actual learning gain vs. a control group.
   - **Prioritized Notifications:** Maximize value per interruption ($\text{P(action)} \times \text{value} - \text{interruption cost}$). Batching cuts interruptions 5–10x; keep deterministic override allowlists (2FA, security, on-call); treat user mute as the strongest negative signal and audit suppressed items.
 - **Interview tip:** Across all productivity assistants, **never auto-execute external communications** and **anchor extracted action items/decisions to verbatim quotes**.
+
+
+---
+
+## 📚 GenAI Deep-Dive Reference Links
+
+### 1. AI Evals for Everyone — Free Course (10 Chapters)
+> Repo: [AI Evals for Everyone (`aishwaryanr/awesome-generative-ai-guide`)](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/README.md) · [YouTube Playlist](https://www.youtube.com/playlist?list=PLZoalK-hTD4VPIkRXNdSEwcTCt2QUgEPR) · [Certification Quiz](https://ai-evals-course-website-2025.vercel.app/quiz-google.html)
+
+| # | Chapter | Link |
+|---|---|---|
+| 1 | WTH are AI Evals? | [Chapter 1](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/01_wth_are_ai_evals.md) |
+| 2 | Model Evaluations vs Product Evaluations | [Chapter 2](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/02_model_vs_product_evaluations.md) |
+| 3 | The Evaluation Framework | [Chapter 3](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/03_evaluation_building_blocks.md) |
+| 4 | Building Reference Datasets | [Chapter 4](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/04_building_reference_datasets.md) |
+| 5 | How to Build Evaluation Metrics (Code → LLM Judges) | [Chapter 5](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/05_building_evaluation_metrics.md) |
+| 6 | Production Challenges | [Chapter 6](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/06_production_challenge.md) |
+| 7 | Production Monitoring Strategies | [Chapter 7](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/07_production_monitoring_strategies.md) |
+| 8 | The Complete Evaluation Process | [Chapter 8](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/08_evaluation_process.md) |
+| 9 | Common Misconceptions & Case Studies | [Chapter 9](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/09_case_studies.md) |
+| 10 | Glossary of Terms & Common Pitfalls | [Chapter 10](https://github.com/aishwaryanr/awesome-generative-ai-guide/blob/main/free_courses/ai_evals_for_everyone/chapters/10_common_pitfalls.md) |
+
+### 2. Hands-On Security & Voice Agent Reference Repos
+- **Damn Vulnerable AI Agent (DVAA)** — [opena2a-org/damn-vulnerable-ai-agent](https://github.com/opena2a-org/damn-vulnerable-ai-agent): 21 deliberately vulnerable agents over OpenAI-chat, MCP, and A2A covering prompt injection, RAG poisoning, memory injection, MCP path traversal/SSRF/SQLi, and 22 CTF challenges (`docker run -p 127.0.0.1:9000:9000 -p 127.0.0.1:7001-7021:7001-7021 opena2a/dvaa:0.9.2`).
+- **STT → LLM → TTS Voice Agent Pipeline** — [piyushgarg-dev/stt-tts-pipeline-cohort](https://github.com/piyushgarg-dev/stt-tts-pipeline-cohort): Browser voice-agent reference implementing `SpeechRecognition` → streamed OpenAI Responses API → sentence chunking → queued `/v1/audio/speech` TTS + Web Audio `AnalyserNode` RMS barge-in interruption.

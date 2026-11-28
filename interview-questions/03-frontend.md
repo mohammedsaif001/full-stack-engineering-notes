@@ -849,3 +849,17 @@ A complete, structured guide covering JavaScript fundamentals, core polyfills, R
   - **Avoid Jargon:** Instead of "we need to eliminate hydration mismatches and reduce TBT," say "fixing how pages load will stop buttons from feeling frozen on mobile, which directly improves checkout completion."
   - **Present Options:** Give 2–3 clear options with cost, timeline, and risk trade-offs, plus your recommendation.
 - **Interview tip:** End with a clear recommendation and a measurable success metric so stakeholders can make an informed decision quickly.
+
+
+---
+
+## 📚 Frontend & React Deep-Dive Reference Links
+
+| Resource | Description | Link |
+|---|---|---|
+| **ReactJS Interview Questions (500 Q&As)** | Core React, Router, Redux, Hooks, Testing, Coding Exercises & Projects | [sudheerj/reactjs-interview-questions](https://github.com/sudheerj/reactjs-interview-questions) |
+| **JavaScript Interview Questions** | Core JS Q&A companion repo | [sudheerj/javascript-interview-questions](https://github.com/sudheerj/javascript-interview-questions) |
+| **LeetCode 30 Days of JavaScript** | Hands-on JS closures, promises, debounce & array coding problems | [LeetCode Study Plan](https://leetcode.com/studyplan/30-days-of-javascript/) |
+| **Roadside Coder — JS Polyfills & Questions** | Video walkthroughs for JS polyfills and frontend interview problems | [YouTube Playlist](https://www.youtube.com/watch?v=oUWRxJ19gfE&list=PLKhlp2qtUcSaCVJEt4ogEFs6I41pNnMU5) |
+| **Namaste JavaScript** | Deep-dive on execution context, hoisting, closures & event loop | [YouTube Playlist](https://www.youtube.com/watch?v=pN6jk0uUrD8&list=PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP) |
+| **javascript.info** | Modern JavaScript fundamentals, data types & browser DOM reference | [javascript.info](https://javascript.info/) |
