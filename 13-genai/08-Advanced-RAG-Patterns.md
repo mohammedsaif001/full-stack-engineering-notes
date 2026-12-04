@@ -35,6 +35,15 @@ In production, this naive pipeline breaks in **6 disastrous ways**:
 └──────────────────────────┴─────────────────────────────────────────────────────────────┘
 ```
 
+A few more that show up in practice:
+
+- **Poor chunk boundaries / info split across chunks**: the answer is cut in half, and top-k only brings back one half.
+- **Similar is not relevant**: *"Can I use the course materials commercially?"* pulls back *"The commercial version of our platform supports team accounts."* The words look alike, but it's the wrong answer.
+- **Conflicting documents**: the 2025, 2026 and 2027 versions of a refund policy (7 days vs 15 days) all get retrieved. Fix it with version/date metadata filters, or by removing old versions on ingest.
+- **Missing relevant results**: the passage was never ingested, a filter excluded it, chunking lost its context, the embedding represented it badly, ANN missed it, or the top-k limit was too small.
+
+Full breakdown with examples: [08b — Hybrid Search, BM25 & RRF](08b-Hybrid-Search-BM25-Dense-vs-Sparse-And-RRF.md#1-problems-with-basic-rag).
+
 **Advanced RAG** introduces pre-retrieval processing, asynchronous background indexing, intelligent routing, hybrid retrieval, post-retrieval re-ranking, output guardrails, and self-correcting evaluation loops.
 
 ---
@@ -320,9 +329,11 @@ If the source is `auth-db`, the LLM generates a SQL query (`SELECT ...`). If it 
 * **Dense Vector Search (Cosine on Embeddings)**: Master of semantics and concept similarity (*"car"* = *"automobile"*), but terrible at exact IDs, error codes, and SKUs (`ERR_CONN_TIMEOUT_401`).
 * **Sparse Search (BM25 / Full-Text Search)**: Master of exact keyword frequency, but blind to synonyms.
 
-Combining them via **Reciprocal Rank Fusion (RRF)**:
-$$\text{RRF Score}(d) = \sum_{m \in M} \frac{1}{60 + \text{rank}_m(d)}$$
-Documents matching both semantic concept and exact keyword identifiers receive the highest score.
+You can't just add the two scores. Cosine is roughly 0–1 and BM25 has no upper limit (e.g. 0.83 vs 12.7), so BM25 would drown out the dense side. Instead, merge by **rank** using **Reciprocal Rank Fusion (RRF)**:
+$$\text{RRF Score}(d) = \sum_{m \in M} \frac{w_m}{60 + \text{rank}_m(d)}$$
+Documents that rank high in both lists get the highest score. The weights `w` let you lean one way, e.g. 0.7 dense / 0.3 sparse (leave them at 1 for plain RRF).
+
+Deep dive (BM25 step by step, dense vs sparse table, RRF worked examples with c = 0 and c = 60, weighted RRF): **[08b — Hybrid Search, BM25 & RRF](08b-Hybrid-Search-BM25-Dense-vs-Sparse-And-RRF.md)**.
 
 ---
 
